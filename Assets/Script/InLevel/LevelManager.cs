@@ -19,6 +19,10 @@ public class LevelManager : MonoBehaviour
     [Header("Generation Settings")]
     [SerializeField] private int columns = 4;
 
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject levelDesignP;
+
+
     private class BoardCell
     {
         public Transform transform;
@@ -86,8 +90,7 @@ public class LevelManager : MonoBehaviour
         }
 
         // Instantiate LevelDesign prefab
-        currentLevelDesign = Instantiate(levelDesignPrefab, transform);
-
+        currentLevelDesign = Instantiate(levelDesignPrefab, levelDesignP.transform);
         // Lấy các Transform từ LevelDesign
         Transform leftPlanets = currentLevelDesign.LeftPlanets;
         Transform rightPlanets = currentLevelDesign.RightPlanets;
@@ -484,6 +487,7 @@ public class LevelManager : MonoBehaviour
         return false;
     }
 
+
     public void OnPlanetParked(Planet planet)
     {
         parkedPlanets.Add(planet);
@@ -493,14 +497,10 @@ public class LevelManager : MonoBehaviour
         foreach (Planet p in parkedPlanets)
         {
             if (p.PlanetID == planet.PlanetID)
-            {
                 matched.Add(p);
-            }
 
             if (matched.Count == 3)
-            {
                 break;
-            }
         }
 
         if (matched.Count == 3)
@@ -522,7 +522,26 @@ public class LevelManager : MonoBehaviour
 
             Debug.Log("Matched 3 planets!");
         }
+
+        bool isParkingFull = true;
+
+        foreach (bool occupied in parkingOccupied)
+        {
+            if (!occupied)
+            {
+                isParkingFull = false;
+                break;
+            }
+        }
+
+        if (isParkingFull && matched.Count != 3)
+        {
+            if (gameOverPanel != null) gameOverPanel.SetActive(true);
+
+            Debug.Log("GAME OVER!");
+        }
     }
+
 
     // =====================================================
     // CLEAR BOARD CONTENTS
