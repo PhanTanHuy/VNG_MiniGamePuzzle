@@ -10,7 +10,7 @@ public class LevelManager : MonoBehaviour
     [Header("Level Design")]
     [SerializeField] private LevelDesign levelDesignPrefab;
 
-    private LevelDesign currentLevelDesign;
+    [HideInInspector] public LevelDesign currentLevelDesign;
 
     [Header("Planet Prefabs")]
     [SerializeField] private GameObject[] planetPrefabs;
@@ -72,12 +72,10 @@ public class LevelManager : MonoBehaviour
         }
 
         Instance = this;
+        InitializeLevel();
+
     }
 
-    private void Start()
-    {
-        InitializeLevel();
-    }
 
     private void InitializeLevel()
     {
