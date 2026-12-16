@@ -22,7 +22,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject levelDesignP;
 
-
     private class BoardCell
     {
         public Transform transform;
@@ -32,8 +31,9 @@ public class LevelManager : MonoBehaviour
         public bool isRock;
         public bool planned;
         public Planet planet;
+        public SecretPlanet secretPlanet;
 
-        public bool Occupied => isRock || planned || planet != null;
+        public bool Occupied => isRock || planned || (secretPlanet != null && !secretPlanet.IsBroken) || planet != null;
     }
 
     private enum PlanetSide
@@ -287,21 +287,25 @@ public class LevelManager : MonoBehaviour
             Transform cellTransform = parent.GetChild(i);
             Image image = cellTransform.GetComponent<Image>();
 
+
             BoardCell cell = new BoardCell
             {
                 transform = cellTransform,
                 side = side,
                 x = i / rows,
                 y = i % rows,
-                isRock = image != null && image.enabled
+                isRock = image != null && image.enabled,
+                secretPlanet = cellTransform.GetComponentInChildren<SecretPlanet>()
             };
+
+            if (cell.secretPlanet != null)
+                cell.secretPlanet.ResetSecretPlanet();
 
             grid[i] = cell;
 
             if (cell.isRock)
-            {
                 SpawnPrefab(rockPrefab, cellTransform);
-            }
+
         }
 
         return grid;
@@ -400,15 +404,12 @@ public class LevelManager : MonoBehaviour
     // SPAWN PLANETS
     // =====================================================
 
+
     private void SpawnPlanets(List<PlanetPlacement> placements)
     {
         foreach (PlanetPlacement placement in placements)
         {
-            GameObject obj = SpawnPrefab(
-                planetPrefabs[placement.planetID],
-                placement.cell.transform
-            );
-
+            GameObject obj = SpawnPrefab(planetPrefabs[placement.planetID], placement.cell.transform);
             Planet planet = obj.GetComponent<Planet>();
 
             if (planet == null)
@@ -423,8 +424,13 @@ public class LevelManager : MonoBehaviour
             placement.cell.planned = false;
 
             planetCells.Add(planet, placement.cell);
+
+            // Nếu ô có SecretPlanet, ẩn hành tinh thật phía sau.
+            if (placement.cell.secretPlanet != null)
+                placement.cell.secretPlanet.SetHiddenPlanet(obj);
         }
     }
+
 
     private GameObject SpawnPrefab(GameObject prefab, Transform parent)
     {
@@ -455,12 +461,15 @@ public class LevelManager : MonoBehaviour
     public bool TryGetParkingTarget(Planet planet, out RectTransform target)
     {
         target = null;
-
         if (!planetCells.TryGetValue(planet, out BoardCell cell))
         {
             return false;
         }
-
+        if (cell.secretPlanet != null && !cell.secretPlanet.IsBroken)
+        {
+            Debug.Log("Planet is blocked by SecretPlanet!");
+            return false;
+        }
         if (!HasOpenDirection(cell))
         {
             Debug.Log("Planet is blocked!");
@@ -477,6 +486,8 @@ public class LevelManager : MonoBehaviour
                 cell.planet = null;
                 planetCells.Remove(planet);
 
+                BreakAdjacentSecretPlanets(cell);
+
                 UpdateBlockersAfterRemoval(cell);
 
                 return true;
@@ -487,6 +498,31 @@ public class LevelManager : MonoBehaviour
         return false;
     }
 
+
+    private void BreakAdjacentSecretPlanets(BoardCell cell)
+    {
+        if (cell == null) return;
+
+        BoardCell[] neighbors =
+        {
+            GetNeighborCell(cell, -1, 0),
+            GetNeighborCell(cell, 1, 0),
+            GetNeighborCell(cell, 0, -1),
+            GetNeighborCell(cell, 0, 1)
+        };
+
+        foreach (BoardCell neighbor in neighbors)
+        {
+            if (neighbor == null || neighbor.secretPlanet == null)
+                continue;
+
+            if (neighbor.secretPlanet.gameObject.activeSelf)
+            {
+                neighbor.secretPlanet.BreakSecretPlanet();
+                Debug.Log("Broken SecretPlanet at " + neighbor.side + " (" + neighbor.x + ", " + neighbor.y + ")");
+            }
+        }
+    }
 
     public void OnPlanetParked(Planet planet)
     {
@@ -561,14 +597,27 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+
     private void ClearCellChildren(Transform parent)
     {
-        for (int i = 0; i < parent.childCount; i++)
+        for (int i = parent.childCount - 1; i >= 0; i--)
         {
             Transform cell = parent.GetChild(i);
-            ClearChildren(cell);
+
+            for (int j = cell.childCount - 1; j >= 0; j--)
+            {
+                Transform child = cell.GetChild(j);
+
+                SecretPlanet secret = child.GetComponentInChildren<SecretPlanet>(true);
+
+                if (secret != null)
+                    continue;
+
+                Destroy(child.gameObject);
+            }
         }
     }
+
 
     private void ClearChildren(Transform parent)
     {
@@ -581,28 +630,50 @@ public class LevelManager : MonoBehaviour
 
     public void ReplayLevel()
     {
-        // Xóa toàn bộ dữ liệu cũ
+        if (currentLevelDesign == null) return;
+
+        ResetAllSecretPlanets();
+
         ClearBoardContents();
 
         planetCells.Clear();
         parkedPlanets.Clear();
 
-        // Reset trạng thái Parking
         for (int i = 0; i < parkingOccupied.Length; i++)
-        {
             parkingOccupied[i] = false;
-        }
 
-        // Reset dữ liệu Grid
         leftGrid = null;
         rightGrid = null;
         leftRows = 0;
         rightRows = 0;
 
-        // Sinh lại màn chơi từ đầu
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+
         GenerateRandomLevel(currentLevelDesign.LeftPlanets, currentLevelDesign.RightPlanets);
 
         Debug.Log("Replay level successfully!");
     }
+
+
+    private void ResetAllSecretPlanets()
+    {
+        ResetSecretPlanetsInBoard(currentLevelDesign.LeftPlanets);
+        ResetSecretPlanetsInBoard(currentLevelDesign.RightPlanets);
+    }
+
+    private void ResetSecretPlanetsInBoard(Transform parent)
+    {
+        for (int i = 0; i < parent.childCount; i++)
+        {
+            Transform cell = parent.GetChild(i);
+
+            SecretPlanet secret = cell.GetComponentInChildren<SecretPlanet>(true);
+
+            if (secret != null)
+                secret.ResetSecretPlanet();
+        }
+    }
+
 
 }
