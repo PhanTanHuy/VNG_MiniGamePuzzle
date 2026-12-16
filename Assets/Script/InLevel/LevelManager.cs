@@ -158,6 +158,10 @@ public class LevelManager : MonoBehaviour
                     selectableCells.Add(cell);
                     Debug.Log(cell.side + " Cell (" + cell.x + ", " + cell.y + ")");
                 }
+                else 
+                {
+                    Debug.Log(cell.side + " Cell (" + cell.x + ", " + cell.y + ") is blocked or not planned.");
+                }
             }
 
             if (selectableCells.Count == 0)
@@ -315,7 +319,7 @@ public class LevelManager : MonoBehaviour
         int x = cell.x + dx;
         int y = cell.y + dy;
 
-        return x >= 0 && x < columns && y >= 0 && y < (cell.side == PlanetSide.Left ? leftRows : rightRows);
+        return x < columns && y >= 0 && y < (cell.side == PlanetSide.Left ? leftRows : rightRows);
     }
     private bool HasOpenDirectionForGeneration(BoardCell cell)
     {
@@ -327,31 +331,23 @@ public class LevelManager : MonoBehaviour
 
     private bool IsDirectionClearForGeneration(BoardCell cell, int dx, int dy)
     {
-        if (!IsDirectionInsideBoard(cell, dx, dy))
+        // Nếu hướng đó nằm ngoài board thì không tính là hướng tự do
+        if (IsDirectionInsideBoard(cell, dx, dy))
         {
-            return false;
+            return true;
         }
 
         BoardCell[] grid = cell.side == PlanetSide.Left ? leftGrid : rightGrid;
         int rows = cell.side == PlanetSide.Left ? leftRows : rightRows;
 
+        // Chỉ lấy ô kế bên
         int x = cell.x + dx;
         int y = cell.y + dy;
 
-        while (x >= 0 && x < columns && y >= 0 && y < rows)
-        {
-            BoardCell other = grid[x * rows + y];
+        BoardCell neighbor = grid[x * rows + y];
 
-            if (other.Occupied)
-            {
-                return false;
-            }
-
-            x += dx;
-            y += dy;
-        }
-
-        return true;
+        // Ô kế bên không có vật cản thì hướng này tự do
+        return !neighbor.Occupied;
     }
 
     // =====================================================
