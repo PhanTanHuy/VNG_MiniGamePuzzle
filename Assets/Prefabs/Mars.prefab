@@ -147,6 +147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovePlanet
   moveSpeed: 4000
+  block: {fileID: 7615231592490116776}
 --- !u!1001 &703754293568987784
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -247,5 +248,10 @@ PrefabInstance:
 --- !u!224 &4769257576140656628 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5470733018981313916, guid: 1c820cdcc5e223b429223544ad5570d1, type: 3}
+  m_PrefabInstance: {fileID: 703754293568987784}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7615231592490116776 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6947506131549897760, guid: 1c820cdcc5e223b429223544ad5570d1, type: 3}
   m_PrefabInstance: {fileID: 703754293568987784}
   m_PrefabAsset: {fileID: 0}

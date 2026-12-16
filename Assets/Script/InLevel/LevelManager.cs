@@ -31,7 +31,6 @@ public class LevelManager : MonoBehaviour
         public bool planned;
         public Planet planet;
 
-        // Số lượng vật cản ở 4 hướng
         public int leftBlockers;
         public int rightBlockers;
         public int upBlockers;
@@ -92,12 +91,16 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    // =====================================================
+    // GENERATE LEVEL
+    // =====================================================
+
     public void GenerateRandomLevel()
     {
-        ClearBoard();
+        //ClearBoardContents();
 
-        planetCells.Clear();
-        parkedPlanets.Clear();
+        //planetCells.Clear();
+        //parkedPlanets.Clear();
 
         for (int i = 0; i < parkingOccupied.Length; i++)
         {
@@ -110,6 +113,12 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
+        if (parkingSlots.Length < 3)
+        {
+            Debug.LogError("Parking must have at least 3 slots!");
+            return;
+        }
+
         leftGrid = CreateBoard(leftPlanets, PlanetSide.Left, out leftRows);
         rightGrid = CreateBoard(rightPlanets, PlanetSide.Right, out rightRows);
 
@@ -118,63 +127,135 @@ public class LevelManager : MonoBehaviour
         CollectAvailableCells(leftGrid, availableCells);
         CollectAvailableCells(rightGrid, availableCells);
 
-        if (availableCells.Count % 3 != 0)
+        if (availableCells.Count == 0 || availableCells.Count % 3 != 0)
         {
-            Debug.LogError("Number of planet slots must be divisible by 3!");
+            Debug.LogError("Planet slot count must be greater than 0 and divisible by 3!");
             return;
         }
 
-        // Đánh dấu các ô trống là còn hành tinh
+        // Đánh dấu các ô trống đang có hành tinh trong lời giải giả lập
         foreach (BoardCell cell in availableCells)
         {
             cell.planned = true;
         }
 
-        List<PlanetPlacement> placements = new List<PlanetPlacement>();
-
         int groupCount = availableCells.Count / 3;
 
-        // Tạo trước một thứ tự giải hợp lệ
-        for (int group = 0; group < groupCount; group++)
+        // Tạo thứ tự ID hành tinh xen kẽ
+        List<int> solutionIDs = BuildSolutionPlanetIDs(groupCount);
+
+        List<PlanetPlacement> placements = new List<PlanetPlacement>();
+
+        // Tạo lời giải bằng cách chọn ngẫu nhiên các ô có thể lấy
+        for (int i = 0; i < availableCells.Count; i++)
         {
-            int planetID = Random.Range(0, planetPrefabs.Length);
+            List<BoardCell> selectableCells = new List<BoardCell>();
 
-            for (int i = 0; i < 3; i++)
+            foreach (BoardCell cell in availableCells)
             {
-                BoardCell selectedCell = null;
-
-                foreach (BoardCell cell in availableCells)
+                if (cell.planned && HasOpenDirectionForGeneration(cell))
                 {
-                    if (cell.planned && HasOpenDirectionForGeneration(cell))
-                    {
-                        selectedCell = cell;
-                        break;
-                    }
+                    selectableCells.Add(cell);
                 }
-
-                if (selectedCell == null)
-                {
-                    Debug.LogError("Cannot generate solution! No selectable planet found.");
-                    return;
-                }
-
-                placements.Add(new PlanetPlacement { cell = selectedCell, planetID = planetID });
-
-                // Giả lập hành tinh đã được lấy khỏi bàn
-                selectedCell.planned = false;
             }
+
+            if (selectableCells.Count == 0)
+            {
+                Debug.LogError("Cannot generate solution! Some planet slots are permanently blocked by rocks.");
+                return;
+            }
+
+            // Chọn ngẫu nhiên một ô đang có thể lấy
+            int randomIndex = Random.Range(0, selectableCells.Count);
+            BoardCell selectedCell = selectableCells[randomIndex];
+
+            // Gán loại hành tinh theo chuỗi lời giải
+            int planetID = solutionIDs[i];
+
+            placements.Add(new PlanetPlacement
+            {
+                cell = selectedCell,
+                planetID = planetID
+            });
+
+            // Giả lập người chơi đã lấy hành tinh khỏi bàn
+            selectedCell.planned = false;
         }
 
+        // Sinh các hành tinh lên bàn chơi
         SpawnPlanets(placements);
 
-        // Khởi tạo bộ đếm vật cản sau khi sinh xong
+        // Khởi tạo bộ đếm vật cản
         BuildBlockerCounts();
 
-        // Cập nhật trạng thái ban đầu
+        // Cập nhật trạng thái Block ban đầu
         RefreshAllPlanetStates();
 
-        Debug.Log("Level generated! Total planets: " + placements.Count);
+        Debug.Log("Level generated successfully! Total planets: " + placements.Count);
     }
+
+    // =====================================================
+    // BUILD SOLUTION PLANET IDS
+    // =====================================================
+
+    private List<int> BuildSolutionPlanetIDs(int groupCount)
+    {
+        List<int> solutionIDs = new List<int>();
+
+        // Số nhóm khác loại có thể xen kẽ mà không làm đầy Parking
+        int maxGroupsPerBatch = Mathf.Min(planetPrefabs.Length, parkingSlots.Length / 2);
+
+        int remainingGroups = groupCount;
+
+        while (remainingGroups > 0)
+        {
+            // Tạo danh sách ID prefab
+            List<int> availableIDs = new List<int>();
+
+            for (int i = 0; i < planetPrefabs.Length; i++)
+            {
+                availableIDs.Add(i);
+            }
+
+            // Trộn thứ tự loại hành tinh
+            Shuffle(availableIDs);
+
+            int batchSize = Mathf.Min(maxGroupsPerBatch, remainingGroups);
+
+            // Lấy các loại hành tinh khác nhau trong nhóm này
+            List<int> batchIDs = availableIDs.GetRange(0, batchSize);
+
+            // Phân bố theo từng lượt để các hành tinh không xuất hiện thành cụm
+            for (int round = 0; round < 3; round++)
+            {
+                foreach (int id in batchIDs)
+                {
+                    solutionIDs.Add(id);
+                }
+            }
+
+            remainingGroups -= batchSize;
+        }
+
+        return solutionIDs;
+    }
+
+    // Fisher-Yates Shuffle
+    private void Shuffle<T>(List<T> list)
+    {
+        for (int i = list.Count - 1; i > 0; i--)
+        {
+            int randomIndex = Random.Range(0, i + 1);
+
+            T temp = list[i];
+            list[i] = list[randomIndex];
+            list[randomIndex] = temp;
+        }
+    }
+
+    // =====================================================
+    // CREATE BOARD
+    // =====================================================
 
     private BoardCell[] CreateBoard(Transform parent, PlanetSide side, out int rows)
     {
@@ -225,7 +306,10 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    // Chỉ sử dụng khi tạo lời giải ban đầu
+    // =====================================================
+    // GENERATION RAYCAST
+    // =====================================================
+
     private bool HasOpenDirectionForGeneration(BoardCell cell)
     {
         return IsDirectionClearForGeneration(cell, -1, 0) ||
@@ -258,7 +342,10 @@ public class LevelManager : MonoBehaviour
         return true;
     }
 
-    // Khởi tạo số vật cản của từng ô
+    // =====================================================
+    // BLOCKER COUNTS
+    // =====================================================
+
     private void BuildBlockerCounts()
     {
         BuildGridBlockerCounts(leftGrid, leftRows);
@@ -297,7 +384,6 @@ public class LevelManager : MonoBehaviour
         return count;
     }
 
-    // Kiểm tra trạng thái trong lúc chơi: O(1)
     private bool HasOpenDirection(BoardCell cell)
     {
         return cell.leftBlockers == 0 ||
@@ -314,7 +400,10 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    // Chỉ cập nhật hàng và cột bị ảnh hưởng khi một hành tinh biến mất
+    // =====================================================
+    // UPDATE BLOCKERS AFTER REMOVAL
+    // =====================================================
+
     private void UpdateBlockersAfterRemoval(BoardCell removedCell)
     {
         BoardCell[] grid = removedCell.side == PlanetSide.Left ? leftGrid : rightGrid;
@@ -365,6 +454,10 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    // =====================================================
+    // SPAWN PLANETS
+    // =====================================================
+
     private void SpawnPlanets(List<PlanetPlacement> placements)
     {
         foreach (PlanetPlacement placement in placements)
@@ -410,6 +503,10 @@ public class LevelManager : MonoBehaviour
         return obj;
     }
 
+    // =====================================================
+    // PARKING
+    // =====================================================
+
     public bool TryGetParkingTarget(Planet planet, out RectTransform target)
     {
         target = null;
@@ -425,7 +522,6 @@ public class LevelManager : MonoBehaviour
             return false;
         }
 
-        // Tìm chỗ Parking còn trống
         for (int i = 0; i < parkingSlots.Length; i++)
         {
             if (!parkingOccupied[i])
@@ -433,7 +529,6 @@ public class LevelManager : MonoBehaviour
                 parkingOccupied[i] = true;
                 target = parkingSlots[i];
 
-                // Cập nhật bộ đếm trước khi loại hành tinh khỏi Grid
                 UpdateBlockersAfterRemoval(cell);
 
                 cell.planet = null;
@@ -487,14 +582,29 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private void ClearBoard()
-    {
-        ClearChildren(leftPlanets);
-        ClearChildren(rightPlanets);
+    // =====================================================
+    // CLEAR BOARD CONTENTS
+    // =====================================================
 
-        foreach (RectTransform slot in parkingSlots)
+    private void ClearBoardContents()
+    {
+        ClearCellChildren(leftPlanets);
+        ClearCellChildren(rightPlanets);
+
+        if (parkingParent != null)
         {
-            ClearChildren(slot);
+            foreach (RectTransform slot in parkingSlots)
+            {
+                ClearChildren(slot);
+            }
+        }
+    }
+
+    private void ClearCellChildren(Transform parent)
+    {
+        for (int i = 0; i < parent.childCount; i++)
+        {
+            ClearChildren(parent.GetChild(i));
         }
     }
 

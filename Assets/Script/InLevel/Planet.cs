@@ -10,7 +10,6 @@ public class Planet : MonoBehaviour
     [SerializeField] private float moveSpeed = 4000f;
 
     [Header("Block Visual")]
-    [SerializeField] private Image planetImage;
     [SerializeField] private GameObject block;
 
     public int PlanetID { get; private set; }
@@ -23,10 +22,6 @@ public class Planet : MonoBehaviour
     {
         rectTransform = GetComponent<RectTransform>();
 
-        if (planetImage == null)
-        {
-            planetImage = GetComponent<Image>();
-        }
     }
 
     public void Initialize(int id)
