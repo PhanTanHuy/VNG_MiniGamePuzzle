@@ -60,6 +60,7 @@ public class ParkingPlanet : MonoBehaviour
         }
     }
 
+
     public void AddSpinForce(Vector2 incomingDirection, Vector2 impactPoint)
     {
         if (rotateContinuously) return;
@@ -68,21 +69,19 @@ public class ParkingPlanet : MonoBehaviour
         incomingDirection.Normalize();
 
         float torque = impactPoint.x * incomingDirection.y - impactPoint.y * incomingDirection.x;
-
-        Debug.Log($"[ParkingPlanet] Direction: {incomingDirection} | Impact: {impactPoint} | Torque: {torque}");
-
-        if (Mathf.Abs(torque) < minTorque)
-        {
-            Debug.Log("[ParkingPlanet] Torque quá nhỏ, không tạo chuyển động xoay.");
-            return;
-        }
+        if (Mathf.Abs(torque) < minTorque) return;
 
         angularVelocity += torque * forceMultiplier;
 
-        Debug.Log($"[ParkingPlanet] Angular Velocity: {angularVelocity}");
+        // Dừng coroutine cũ nhưng giữ nguyên angularVelocity
+        if (rotationCoroutine != null)
+        {
+            StopCoroutine(rotationCoroutine);
+            rotationCoroutine = null;
+        }
 
-        if (rotationCoroutine == null)
-            rotationCoroutine = StartCoroutine(RotateWithInertia());
+        // Khởi động lại coroutine với vận tốc góc mới
+        rotationCoroutine = StartCoroutine(RotateWithInertia());
     }
 
     private IEnumerator RotateWithInertia()
@@ -123,5 +122,9 @@ public class ParkingPlanet : MonoBehaviour
 
         if (rectTransform != null && rectTransform.childCount > 0)
             ArrangeCircle();
+    }
+    private void OnDisable()
+    {
+        StopAllCoroutines();
     }
 }

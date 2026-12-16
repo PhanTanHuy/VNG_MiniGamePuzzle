@@ -528,10 +528,10 @@ public class LevelManager : MonoBehaviour
     // CLEAR BOARD CONTENTS
     // =====================================================
 
+
     private void ClearBoardContents()
     {
-        if (currentLevelDesign == null)
-            return;
+        if (currentLevelDesign == null) return;
 
         ClearCellChildren(currentLevelDesign.LeftPlanets);
         ClearCellChildren(currentLevelDesign.RightPlanets);
@@ -546,7 +546,8 @@ public class LevelManager : MonoBehaviour
     {
         for (int i = 0; i < parent.childCount; i++)
         {
-            ClearChildren(parent.GetChild(i));
+            Transform cell = parent.GetChild(i);
+            ClearChildren(cell);
         }
     }
 
@@ -557,4 +558,32 @@ public class LevelManager : MonoBehaviour
             Destroy(parent.GetChild(i).gameObject);
         }
     }
+
+
+    public void ReplayLevel()
+    {
+        // Xóa toàn bộ dữ liệu cũ
+        ClearBoardContents();
+
+        planetCells.Clear();
+        parkedPlanets.Clear();
+
+        // Reset trạng thái Parking
+        for (int i = 0; i < parkingOccupied.Length; i++)
+        {
+            parkingOccupied[i] = false;
+        }
+
+        // Reset dữ liệu Grid
+        leftGrid = null;
+        rightGrid = null;
+        leftRows = 0;
+        rightRows = 0;
+
+        // Sinh lại màn chơi từ đầu
+        GenerateRandomLevel(currentLevelDesign.LeftPlanets, currentLevelDesign.RightPlanets);
+
+        Debug.Log("Replay level successfully!");
+    }
+
 }

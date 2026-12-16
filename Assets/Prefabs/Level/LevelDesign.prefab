@@ -687,10 +687,11 @@ MonoBehaviour:
   startAngle: 90
   clockwise: 1
   rotateContinuously: 0
-  rotationSpeed: 30
+  rotationSpeed: 120
   forceMultiplier: 2
   angularDamping: 2
   stopThreshold: 0.1
+  minTorque: 0.01
 --- !u!1 &617448423292809311
 GameObject:
   m_ObjectHideFlags: 0
