@@ -997,7 +997,7 @@ MonoBehaviour:
   rockPrefab: {fileID: 9085388830719649310, guid: 6fd50fbd5a1c6f14c9e8990c8c1bd09e, type: 3}
   columns: 4
   gameOverPanel: {fileID: 1791207922}
-  levelDesignP: {fileID: 0}
+  levelDesignP: {fileID: 2854677}
 --- !u!114 &1720435067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1097,7 +1097,7 @@ GameObject:
   - component: {fileID: 1791207925}
   - component: {fileID: 1791207924}
   m_Layer: 5
-  m_Name: LosePanel
+  m_Name: FailurePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
