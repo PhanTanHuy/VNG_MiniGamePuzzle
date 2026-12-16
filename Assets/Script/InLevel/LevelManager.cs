@@ -156,6 +156,7 @@ public class LevelManager : MonoBehaviour
                 if (cell.planned && HasOpenDirectionForGeneration(cell))
                 {
                     selectableCells.Add(cell);
+                    Debug.Log(cell.side + " Cell (" + cell.x + ", " + cell.y + ")");
                 }
             }
 
@@ -309,7 +310,13 @@ public class LevelManager : MonoBehaviour
     // =====================================================
     // GENERATION RAYCAST
     // =====================================================
+    private bool IsDirectionInsideBoard(BoardCell cell, int dx, int dy)
+    {
+        int x = cell.x + dx;
+        int y = cell.y + dy;
 
+        return x >= 0 && x < columns && y >= 0 && y < (cell.side == PlanetSide.Left ? leftRows : rightRows);
+    }
     private bool HasOpenDirectionForGeneration(BoardCell cell)
     {
         return IsDirectionClearForGeneration(cell, -1, 0) ||
@@ -320,6 +327,11 @@ public class LevelManager : MonoBehaviour
 
     private bool IsDirectionClearForGeneration(BoardCell cell, int dx, int dy)
     {
+        if (!IsDirectionInsideBoard(cell, dx, dy))
+        {
+            return false;
+        }
+
         BoardCell[] grid = cell.side == PlanetSide.Left ? leftGrid : rightGrid;
         int rows = cell.side == PlanetSide.Left ? leftRows : rightRows;
 
@@ -386,12 +398,11 @@ public class LevelManager : MonoBehaviour
 
     private bool HasOpenDirection(BoardCell cell)
     {
-        return cell.leftBlockers == 0 ||
-               cell.rightBlockers == 0 ||
-               cell.upBlockers == 0 ||
-               cell.downBlockers == 0;
+        return (IsDirectionInsideBoard(cell, -1, 0) && cell.leftBlockers == 0) ||
+               (IsDirectionInsideBoard(cell, 1, 0) && cell.rightBlockers == 0) ||
+               (IsDirectionInsideBoard(cell, 0, -1) && cell.upBlockers == 0) ||
+               (IsDirectionInsideBoard(cell, 0, 1) && cell.downBlockers == 0);
     }
-
     private void RefreshAllPlanetStates()
     {
         foreach (KeyValuePair<Planet, BoardCell> entry in planetCells)
