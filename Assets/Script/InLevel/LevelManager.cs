@@ -7,16 +7,14 @@ public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
 
+    [Header("Level Design")]
+    [SerializeField] private LevelDesign levelDesignPrefab;
+
+    private LevelDesign currentLevelDesign;
+
     [Header("Planet Prefabs")]
     [SerializeField] private GameObject[] planetPrefabs;
     [SerializeField] private GameObject rockPrefab;
-
-    [Header("Board Parents")]
-    [SerializeField] private Transform leftPlanets;
-    [SerializeField] private Transform rightPlanets;
-
-    [Header("Parking")]
-    [SerializeField] private Transform parkingParent;
 
     [Header("Generation Settings")]
     [SerializeField] private int columns = 4;
@@ -58,7 +56,12 @@ public class LevelManager : MonoBehaviour
     private readonly Dictionary<Planet, BoardCell> planetCells =
         new Dictionary<Planet, BoardCell>();
 
-    private readonly List<Planet> parkedPlanets = new List<Planet>();
+    private readonly List<Planet> parkedPlanets =
+        new List<Planet>();
+
+    // =====================================================
+    // INITIALIZATION
+    // =====================================================
 
     private void Awake()
     {
@@ -69,15 +72,43 @@ public class LevelManager : MonoBehaviour
         }
 
         Instance = this;
-        CacheParkingSlots();
     }
 
     private void Start()
     {
-        GenerateRandomLevel();
+        InitializeLevel();
     }
 
-    private void CacheParkingSlots()
+    private void InitializeLevel()
+    {
+        if (levelDesignPrefab == null)
+        {
+            Debug.LogError("LevelManager: LevelDesign Prefab is missing!");
+            return;
+        }
+
+        // Instantiate LevelDesign prefab
+        currentLevelDesign = Instantiate(levelDesignPrefab, transform);
+
+        // Lấy các Transform từ LevelDesign
+        Transform leftPlanets = currentLevelDesign.LeftPlanets;
+        Transform rightPlanets = currentLevelDesign.RightPlanets;
+        Transform parkingParent = currentLevelDesign.ParkingParent;
+
+        if (leftPlanets == null || rightPlanets == null || parkingParent == null)
+        {
+            Debug.LogError("LevelDesign is missing board references!");
+            return;
+        }
+
+        // Cache Parking Slots sau khi Instantiate LevelDesign
+        CacheParkingSlots(parkingParent);
+
+        // Tạo màn chơi sau khi đã có đầy đủ references
+        GenerateRandomLevel(leftPlanets, rightPlanets);
+    }
+
+    private void CacheParkingSlots(Transform parkingParent)
     {
         parkingSlots = new RectTransform[parkingParent.childCount];
         parkingOccupied = new bool[parkingParent.childCount];
@@ -92,28 +123,23 @@ public class LevelManager : MonoBehaviour
     // GENERATE LEVEL
     // =====================================================
 
-    public void GenerateRandomLevel()
+    private void GenerateRandomLevel(Transform leftPlanets, Transform rightPlanets)
     {
-        // ClearBoardContents();
-
-        // planetCells.Clear();
-        // parkedPlanets.Clear();
-
-        for (int i = 0; i < parkingOccupied.Length; i++)
-        {
-            parkingOccupied[i] = false;
-        }
-
         if (planetPrefabs == null || planetPrefabs.Length == 0 || rockPrefab == null)
         {
             Debug.LogError("Missing Planet Prefabs or Rock Prefab!");
             return;
         }
 
-        if (parkingSlots.Length < 3)
+        if (parkingSlots == null || parkingSlots.Length < 3)
         {
             Debug.LogError("Parking must have at least 3 slots!");
             return;
+        }
+
+        for (int i = 0; i < parkingOccupied.Length; i++)
+        {
+            parkingOccupied[i] = false;
         }
 
         leftGrid = CreateBoard(leftPlanets, PlanetSide.Left, out leftRows);
@@ -130,7 +156,6 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        // Đánh dấu các ô trống đang có hành tinh trong lời giải giả lập
         foreach (BoardCell cell in availableCells)
         {
             cell.planned = true;
@@ -138,12 +163,10 @@ public class LevelManager : MonoBehaviour
 
         int groupCount = availableCells.Count / 3;
 
-        // Tạo thứ tự ID hành tinh xen kẽ
         List<int> solutionIDs = BuildSolutionPlanetIDs(groupCount);
 
         List<PlanetPlacement> placements = new List<PlanetPlacement>();
 
-        // Tạo lời giải bằng cách chọn ngẫu nhiên các ô có thể lấy
         for (int i = 0; i < availableCells.Count; i++)
         {
             List<BoardCell> selectableCells = new List<BoardCell>();
@@ -167,11 +190,9 @@ public class LevelManager : MonoBehaviour
                 return;
             }
 
-            // Chọn ngẫu nhiên một ô đang có thể lấy
             int randomIndex = Random.Range(0, selectableCells.Count);
             BoardCell selectedCell = selectableCells[randomIndex];
 
-            // Gán loại hành tinh theo chuỗi lời giải
             int planetID = solutionIDs[i];
 
             placements.Add(new PlanetPlacement
@@ -180,14 +201,11 @@ public class LevelManager : MonoBehaviour
                 planetID = planetID
             });
 
-            // Giả lập người chơi đã lấy hành tinh khỏi bàn
             selectedCell.planned = false;
         }
 
-        // Sinh các hành tinh lên bàn chơi
         SpawnPlanets(placements);
 
-        // Cập nhật trạng thái Block ban đầu
         RefreshAllPlanetStates();
 
         Debug.Log("Level generated successfully! Total planets: " + placements.Count);
@@ -234,7 +252,6 @@ public class LevelManager : MonoBehaviour
         return solutionIDs;
     }
 
-    // Fisher-Yates Shuffle
     private void Shuffle<T>(List<T> list)
     {
         for (int i = list.Count - 1; i > 0; i--)
@@ -330,23 +347,6 @@ public class LevelManager : MonoBehaviour
         return grid[x * rows + y];
     }
 
-    // Kiểm tra 4 ô liền kề khi sinh lời giải
-    //private bool HasOpenDirectionForGeneration(BoardCell cell)
-    //{
-    //    return IsDirectionClearForGeneration(cell, -1, 0) ||
-    //           IsDirectionClearForGeneration(cell, 1, 0) ||
-    //           IsDirectionClearForGeneration(cell, 0, -1) ||
-    //           IsDirectionClearForGeneration(cell, 0, 1);
-    //}
-
-    //private bool IsDirectionClearForGeneration(BoardCell cell, int dx, int dy)
-    //{
-    //    BoardCell neighbor = GetNeighborCell(cell, dx, dy);
-
-    //    // Ngoài board hoặc ô kế bên bị chiếm thì hướng này bị chặn
-    //    return neighbor != null && !neighbor.Occupied;
-    //}
-
     // =====================================================
     // CHECK PLANET BLOCK STATE
     // =====================================================
@@ -364,8 +364,6 @@ public class LevelManager : MonoBehaviour
     {
         BoardCell neighbor = GetNeighborCell(cell, dx, dy);
 
-        // Chỉ kiểm tra ô liền kề
-        // Không có ô kế bên hoặc ô kế bên đang bị chiếm => bị chặn
         return neighbor != null && !neighbor.Occupied;
     }
 
@@ -391,9 +389,6 @@ public class LevelManager : MonoBehaviour
 
     private void UpdateBlockersAfterRemoval(BoardCell removedCell)
     {
-        // Chỉ cần cập nhật 4 ô liền kề vì chúng là những ô
-        // duy nhất có trạng thái block bị ảnh hưởng.
-
         RefreshPlanetState(GetNeighborCell(removedCell, -1, 0));
         RefreshPlanetState(GetNeighborCell(removedCell, 1, 0));
         RefreshPlanetState(GetNeighborCell(removedCell, 0, -1));
@@ -478,11 +473,9 @@ public class LevelManager : MonoBehaviour
                 parkingOccupied[i] = true;
                 target = parkingSlots[i];
 
-                // Đánh dấu ô đã trống trước khi cập nhật hàng xóm
                 cell.planet = null;
                 planetCells.Remove(planet);
 
-                // Cập nhật trạng thái 4 ô liền kề
                 UpdateBlockersAfterRemoval(cell);
 
                 return true;
@@ -539,15 +532,15 @@ public class LevelManager : MonoBehaviour
 
     private void ClearBoardContents()
     {
-        ClearCellChildren(leftPlanets);
-        ClearCellChildren(rightPlanets);
+        if (currentLevelDesign == null)
+            return;
 
-        if (parkingParent != null)
+        ClearCellChildren(currentLevelDesign.LeftPlanets);
+        ClearCellChildren(currentLevelDesign.RightPlanets);
+
+        foreach (RectTransform slot in parkingSlots)
         {
-            foreach (RectTransform slot in parkingSlots)
-            {
-                ClearChildren(slot);
-            }
+            ClearChildren(slot);
         }
     }
 
