@@ -1,5 +1,6 @@
 ﻿
 using UnityEngine;
+using UnityEngine.UI;
 using System.Collections;
 
 [RequireComponent(typeof(RectTransform))]
@@ -8,7 +9,12 @@ public class Planet : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 4000f;
 
+    [Header("Block Visual")]
+    [SerializeField] private Image planetImage;
+    [SerializeField] private GameObject block;
+
     public int PlanetID { get; private set; }
+    public bool IsBlocked { get; private set; }
 
     private RectTransform rectTransform;
     private bool isMoving;
@@ -16,16 +22,64 @@ public class Planet : MonoBehaviour
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
+
+        if (planetImage == null)
+        {
+            planetImage = GetComponent<Image>();
+        }
     }
 
     public void Initialize(int id)
     {
         PlanetID = id;
+        IsBlocked = false;
+        UpdateVisual();
+    }
+
+    // LevelManager gọi khi trạng thái Block thay đổi
+    public void SetBlocked(bool blocked)
+    {
+        if (IsBlocked == blocked) return;
+
+        IsBlocked = blocked;
+
+        UpdateVisual();
+
+        if (IsBlocked)
+        {
+            OnBlocked();
+        }
+        else
+        {
+            OnUnblocked();
+        }
+    }
+
+    private void UpdateVisual()
+    {
+        if (block != null)
+        {
+            block.SetActive(IsBlocked);
+        }
+    }
+
+    private void OnBlocked()
+    {
+        Debug.Log(name + " is Blocked!");
+
+        // Thêm animation hoặc hiệu ứng Block tại đây
+    }
+
+    private void OnUnblocked()
+    {
+        Debug.Log(name + " is Unblocked!");
+
+        // Thêm animation hoặc hiệu ứng Unblock tại đây
     }
 
     public void OnPlanetClicked()
     {
-        if (isMoving) return;
+        if (isMoving || IsBlocked) return;
 
         if (LevelManager.Instance == null) return;
 

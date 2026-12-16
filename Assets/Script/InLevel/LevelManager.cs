@@ -31,6 +31,12 @@ public class LevelManager : MonoBehaviour
         public bool planned;
         public Planet planet;
 
+        // Số lượng vật cản ở 4 hướng
+        public int leftBlockers;
+        public int rightBlockers;
+        public int upBlockers;
+        public int downBlockers;
+
         public bool Occupied => isRock || planned || planet != null;
     }
 
@@ -67,7 +73,6 @@ public class LevelManager : MonoBehaviour
         }
 
         Instance = this;
-
         CacheParkingSlots();
     }
 
@@ -89,10 +94,10 @@ public class LevelManager : MonoBehaviour
 
     public void GenerateRandomLevel()
     {
-        //ClearBoard();
+        ClearBoard();
 
-        //planetCells.Clear();
-        //parkedPlanets.Clear();
+        planetCells.Clear();
+        parkedPlanets.Clear();
 
         for (int i = 0; i < parkingOccupied.Length; i++)
         {
@@ -115,10 +120,11 @@ public class LevelManager : MonoBehaviour
 
         if (availableCells.Count % 3 != 0)
         {
-            Debug.LogError("Number of planet slots must be divisible by 3! Current: " + availableCells.Count);
+            Debug.LogError("Number of planet slots must be divisible by 3!");
             return;
         }
 
+        // Đánh dấu các ô trống là còn hành tinh
         foreach (BoardCell cell in availableCells)
         {
             cell.planned = true;
@@ -128,6 +134,7 @@ public class LevelManager : MonoBehaviour
 
         int groupCount = availableCells.Count / 3;
 
+        // Tạo trước một thứ tự giải hợp lệ
         for (int group = 0; group < groupCount; group++)
         {
             int planetID = Random.Range(0, planetPrefabs.Length);
@@ -138,7 +145,7 @@ public class LevelManager : MonoBehaviour
 
                 foreach (BoardCell cell in availableCells)
                 {
-                    if (cell.planned && HasOpenDirection(cell))
+                    if (cell.planned && HasOpenDirectionForGeneration(cell))
                     {
                         selectedCell = cell;
                         break;
@@ -153,11 +160,18 @@ public class LevelManager : MonoBehaviour
 
                 placements.Add(new PlanetPlacement { cell = selectedCell, planetID = planetID });
 
+                // Giả lập hành tinh đã được lấy khỏi bàn
                 selectedCell.planned = false;
             }
         }
 
         SpawnPlanets(placements);
+
+        // Khởi tạo bộ đếm vật cản sau khi sinh xong
+        BuildBlockerCounts();
+
+        // Cập nhật trạng thái ban đầu
+        RefreshAllPlanetStates();
 
         Debug.Log("Level generated! Total planets: " + placements.Count);
     }
@@ -211,16 +225,16 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-
-    private bool HasOpenDirection(BoardCell cell)
+    // Chỉ sử dụng khi tạo lời giải ban đầu
+    private bool HasOpenDirectionForGeneration(BoardCell cell)
     {
-        return IsDirectionClear(cell, -1, 0) ||
-               IsDirectionClear(cell, 1, 0) ||
-               IsDirectionClear(cell, 0, -1) ||
-               IsDirectionClear(cell, 0, 1);
+        return IsDirectionClearForGeneration(cell, -1, 0) ||
+               IsDirectionClearForGeneration(cell, 1, 0) ||
+               IsDirectionClearForGeneration(cell, 0, -1) ||
+               IsDirectionClearForGeneration(cell, 0, 1);
     }
 
-    private bool IsDirectionClear(BoardCell cell, int dx, int dy)
+    private bool IsDirectionClearForGeneration(BoardCell cell, int dx, int dy)
     {
         BoardCell[] grid = cell.side == PlanetSide.Left ? leftGrid : rightGrid;
         int rows = cell.side == PlanetSide.Left ? leftRows : rightRows;
@@ -230,9 +244,9 @@ public class LevelManager : MonoBehaviour
 
         while (x >= 0 && x < columns && y >= 0 && y < rows)
         {
-            BoardCell targetCell = grid[x * rows + y];
+            BoardCell other = grid[x * rows + y];
 
-            if (targetCell.Occupied)
+            if (other.Occupied)
             {
                 return false;
             }
@@ -244,6 +258,112 @@ public class LevelManager : MonoBehaviour
         return true;
     }
 
+    // Khởi tạo số vật cản của từng ô
+    private void BuildBlockerCounts()
+    {
+        BuildGridBlockerCounts(leftGrid, leftRows);
+        BuildGridBlockerCounts(rightGrid, rightRows);
+    }
+
+    private void BuildGridBlockerCounts(BoardCell[] grid, int rows)
+    {
+        foreach (BoardCell cell in grid)
+        {
+            cell.leftBlockers = CountBlockers(grid, rows, cell, -1, 0);
+            cell.rightBlockers = CountBlockers(grid, rows, cell, 1, 0);
+            cell.upBlockers = CountBlockers(grid, rows, cell, 0, -1);
+            cell.downBlockers = CountBlockers(grid, rows, cell, 0, 1);
+        }
+    }
+
+    private int CountBlockers(BoardCell[] grid, int rows, BoardCell cell, int dx, int dy)
+    {
+        int count = 0;
+
+        int x = cell.x + dx;
+        int y = cell.y + dy;
+
+        while (x >= 0 && x < columns && y >= 0 && y < rows)
+        {
+            if (grid[x * rows + y].Occupied)
+            {
+                count++;
+            }
+
+            x += dx;
+            y += dy;
+        }
+
+        return count;
+    }
+
+    // Kiểm tra trạng thái trong lúc chơi: O(1)
+    private bool HasOpenDirection(BoardCell cell)
+    {
+        return cell.leftBlockers == 0 ||
+               cell.rightBlockers == 0 ||
+               cell.upBlockers == 0 ||
+               cell.downBlockers == 0;
+    }
+
+    private void RefreshAllPlanetStates()
+    {
+        foreach (KeyValuePair<Planet, BoardCell> entry in planetCells)
+        {
+            entry.Key.SetBlocked(!HasOpenDirection(entry.Value));
+        }
+    }
+
+    // Chỉ cập nhật hàng và cột bị ảnh hưởng khi một hành tinh biến mất
+    private void UpdateBlockersAfterRemoval(BoardCell removedCell)
+    {
+        BoardCell[] grid = removedCell.side == PlanetSide.Left ? leftGrid : rightGrid;
+        int rows = removedCell.side == PlanetSide.Left ? leftRows : rightRows;
+
+        // Cập nhật các ô cùng hàng
+        for (int x = 0; x < columns; x++)
+        {
+            if (x == removedCell.x) continue;
+
+            BoardCell cell = grid[x * rows + removedCell.y];
+
+            if (x < removedCell.x)
+            {
+                cell.rightBlockers--;
+            }
+            else
+            {
+                cell.leftBlockers--;
+            }
+
+            if (cell.planet != null)
+            {
+                cell.planet.SetBlocked(!HasOpenDirection(cell));
+            }
+        }
+
+        // Cập nhật các ô cùng cột
+        for (int y = 0; y < rows; y++)
+        {
+            if (y == removedCell.y) continue;
+
+            BoardCell cell = grid[removedCell.x * rows + y];
+
+            if (y < removedCell.y)
+            {
+                cell.downBlockers--;
+            }
+            else
+            {
+                cell.upBlockers--;
+            }
+
+            if (cell.planet != null)
+            {
+                cell.planet.SetBlocked(!HasOpenDirection(cell));
+            }
+        }
+    }
 
     private void SpawnPlanets(List<PlanetPlacement> placements)
     {
@@ -290,7 +410,6 @@ public class LevelManager : MonoBehaviour
         return obj;
     }
 
-
     public bool TryGetParkingTarget(Planet planet, out RectTransform target)
     {
         target = null;
@@ -306,12 +425,16 @@ public class LevelManager : MonoBehaviour
             return false;
         }
 
+        // Tìm chỗ Parking còn trống
         for (int i = 0; i < parkingSlots.Length; i++)
         {
             if (!parkingOccupied[i])
             {
                 parkingOccupied[i] = true;
                 target = parkingSlots[i];
+
+                // Cập nhật bộ đếm trước khi loại hành tinh khỏi Grid
+                UpdateBlockersAfterRemoval(cell);
 
                 cell.planet = null;
                 planetCells.Remove(planet);
