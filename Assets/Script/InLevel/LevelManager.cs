@@ -31,11 +31,6 @@ public class LevelManager : MonoBehaviour
         public bool planned;
         public Planet planet;
 
-        public int leftBlockers;
-        public int rightBlockers;
-        public int upBlockers;
-        public int downBlockers;
-
         public bool Occupied => isRock || planned || planet != null;
     }
 
@@ -60,7 +55,9 @@ public class LevelManager : MonoBehaviour
     private RectTransform[] parkingSlots;
     private bool[] parkingOccupied;
 
-    private readonly Dictionary<Planet, BoardCell> planetCells = new Dictionary<Planet, BoardCell>();
+    private readonly Dictionary<Planet, BoardCell> planetCells =
+        new Dictionary<Planet, BoardCell>();
+
     private readonly List<Planet> parkedPlanets = new List<Planet>();
 
     private void Awake()
@@ -97,10 +94,10 @@ public class LevelManager : MonoBehaviour
 
     public void GenerateRandomLevel()
     {
-        //ClearBoardContents();
+        // ClearBoardContents();
 
-        //planetCells.Clear();
-        //parkedPlanets.Clear();
+        // planetCells.Clear();
+        // parkedPlanets.Clear();
 
         for (int i = 0; i < parkingOccupied.Length; i++)
         {
@@ -153,12 +150,12 @@ public class LevelManager : MonoBehaviour
 
             foreach (BoardCell cell in availableCells)
             {
-                if (cell.planned && HasOpenDirectionForGeneration(cell))
+                if (cell.planned && HasOpenDirection(cell))
                 {
                     selectableCells.Add(cell);
                     Debug.Log(cell.side + " Cell (" + cell.x + ", " + cell.y + ")");
                 }
-                else 
+                else
                 {
                     Debug.Log(cell.side + " Cell (" + cell.x + ", " + cell.y + ") is blocked or not planned.");
                 }
@@ -190,9 +187,6 @@ public class LevelManager : MonoBehaviour
         // Sinh các hành tinh lên bàn chơi
         SpawnPlanets(placements);
 
-        // Khởi tạo bộ đếm vật cản
-        BuildBlockerCounts();
-
         // Cập nhật trạng thái Block ban đầu
         RefreshAllPlanetStates();
 
@@ -207,14 +201,12 @@ public class LevelManager : MonoBehaviour
     {
         List<int> solutionIDs = new List<int>();
 
-        // Số nhóm khác loại có thể xen kẽ mà không làm đầy Parking
         int maxGroupsPerBatch = Mathf.Min(planetPrefabs.Length, parkingSlots.Length / 2);
 
         int remainingGroups = groupCount;
 
         while (remainingGroups > 0)
         {
-            // Tạo danh sách ID prefab
             List<int> availableIDs = new List<int>();
 
             for (int i = 0; i < planetPrefabs.Length; i++)
@@ -222,15 +214,12 @@ public class LevelManager : MonoBehaviour
                 availableIDs.Add(i);
             }
 
-            // Trộn thứ tự loại hành tinh
             Shuffle(availableIDs);
 
             int batchSize = Mathf.Min(maxGroupsPerBatch, remainingGroups);
 
-            // Lấy các loại hành tinh khác nhau trong nhóm này
             List<int> batchIDs = availableIDs.GetRange(0, batchSize);
 
-            // Phân bố theo từng lượt để các hành tinh không xuất hiện thành cụm
             for (int round = 0; round < 3; round++)
             {
                 foreach (int id in batchIDs)
@@ -312,93 +301,82 @@ public class LevelManager : MonoBehaviour
     }
 
     // =====================================================
-    // GENERATION RAYCAST
+    // CHECK ADJACENT CELLS
     // =====================================================
+
     private bool IsDirectionInsideBoard(BoardCell cell, int dx, int dy)
     {
         int x = cell.x + dx;
         int y = cell.y + dy;
 
-        return x < columns && y >= 0 && y < (cell.side == PlanetSide.Left ? leftRows : rightRows);
-    }
-    private bool HasOpenDirectionForGeneration(BoardCell cell)
-    {
-        return IsDirectionClearForGeneration(cell, -1, 0) ||
-               IsDirectionClearForGeneration(cell, 1, 0) ||
-               IsDirectionClearForGeneration(cell, 0, -1) ||
-               IsDirectionClearForGeneration(cell, 0, 1);
+        int rows = cell.side == PlanetSide.Left ? leftRows : rightRows;
+
+        return x >= 0 && x < columns && y >= 0 && y < rows;
     }
 
-    private bool IsDirectionClearForGeneration(BoardCell cell, int dx, int dy)
+    private BoardCell GetNeighborCell(BoardCell cell, int dx, int dy)
     {
-        // Nếu hướng đó nằm ngoài board thì không tính là hướng tự do
-        if (IsDirectionInsideBoard(cell, dx, dy))
+        if (!IsDirectionInsideBoard(cell, dx, dy))
         {
-            return true;
+            return null;
         }
 
         BoardCell[] grid = cell.side == PlanetSide.Left ? leftGrid : rightGrid;
         int rows = cell.side == PlanetSide.Left ? leftRows : rightRows;
 
-        // Chỉ lấy ô kế bên
         int x = cell.x + dx;
         int y = cell.y + dy;
 
-        BoardCell neighbor = grid[x * rows + y];
-
-        // Ô kế bên không có vật cản thì hướng này tự do
-        return !neighbor.Occupied;
+        return grid[x * rows + y];
     }
+
+    // Kiểm tra 4 ô liền kề khi sinh lời giải
+    //private bool HasOpenDirectionForGeneration(BoardCell cell)
+    //{
+    //    return IsDirectionClearForGeneration(cell, -1, 0) ||
+    //           IsDirectionClearForGeneration(cell, 1, 0) ||
+    //           IsDirectionClearForGeneration(cell, 0, -1) ||
+    //           IsDirectionClearForGeneration(cell, 0, 1);
+    //}
+
+    //private bool IsDirectionClearForGeneration(BoardCell cell, int dx, int dy)
+    //{
+    //    BoardCell neighbor = GetNeighborCell(cell, dx, dy);
+
+    //    // Ngoài board hoặc ô kế bên bị chiếm thì hướng này bị chặn
+    //    return neighbor != null && !neighbor.Occupied;
+    //}
 
     // =====================================================
-    // BLOCKER COUNTS
+    // CHECK PLANET BLOCK STATE
     // =====================================================
-
-    private void BuildBlockerCounts()
-    {
-        BuildGridBlockerCounts(leftGrid, leftRows);
-        BuildGridBlockerCounts(rightGrid, rightRows);
-    }
-
-    private void BuildGridBlockerCounts(BoardCell[] grid, int rows)
-    {
-        foreach (BoardCell cell in grid)
-        {
-            cell.leftBlockers = CountBlockers(grid, rows, cell, -1, 0);
-            cell.rightBlockers = CountBlockers(grid, rows, cell, 1, 0);
-            cell.upBlockers = CountBlockers(grid, rows, cell, 0, -1);
-            cell.downBlockers = CountBlockers(grid, rows, cell, 0, 1);
-        }
-    }
-
-    private int CountBlockers(BoardCell[] grid, int rows, BoardCell cell, int dx, int dy)
-    {
-        int count = 0;
-
-        int x = cell.x + dx;
-        int y = cell.y + dy;
-
-        while (x >= 0 && x < columns && y >= 0 && y < rows)
-        {
-            if (grid[x * rows + y].Occupied)
-            {
-                count++;
-            }
-
-            x += dx;
-            y += dy;
-        }
-
-        return count;
-    }
 
     private bool HasOpenDirection(BoardCell cell)
     {
-        return (IsDirectionInsideBoard(cell, -1, 0) && cell.leftBlockers == 0) ||
-               (IsDirectionInsideBoard(cell, 1, 0) && cell.rightBlockers == 0) ||
-               (IsDirectionInsideBoard(cell, 0, -1) && cell.upBlockers == 0) ||
-               (IsDirectionInsideBoard(cell, 0, 1) && cell.downBlockers == 0);
+        return cell.x == 0 ||
+               IsDirectionClear(cell, -1, 0) ||
+               IsDirectionClear(cell, 1, 0) ||
+               IsDirectionClear(cell, 0, -1) ||
+               IsDirectionClear(cell, 0, 1);
     }
+
+    private bool IsDirectionClear(BoardCell cell, int dx, int dy)
+    {
+        BoardCell neighbor = GetNeighborCell(cell, dx, dy);
+
+        // Chỉ kiểm tra ô liền kề
+        // Không có ô kế bên hoặc ô kế bên đang bị chiếm => bị chặn
+        return neighbor != null && !neighbor.Occupied;
+    }
+
+    private void RefreshPlanetState(BoardCell cell)
+    {
+        if (cell != null && cell.planet != null)
+        {
+            cell.planet.SetBlocked(!HasOpenDirection(cell));
+        }
+    }
+
     private void RefreshAllPlanetStates()
     {
         foreach (KeyValuePair<Planet, BoardCell> entry in planetCells)
@@ -408,57 +386,18 @@ public class LevelManager : MonoBehaviour
     }
 
     // =====================================================
-    // UPDATE BLOCKERS AFTER REMOVAL
+    // UPDATE NEIGHBORS AFTER REMOVAL
     // =====================================================
 
     private void UpdateBlockersAfterRemoval(BoardCell removedCell)
     {
-        BoardCell[] grid = removedCell.side == PlanetSide.Left ? leftGrid : rightGrid;
-        int rows = removedCell.side == PlanetSide.Left ? leftRows : rightRows;
+        // Chỉ cần cập nhật 4 ô liền kề vì chúng là những ô
+        // duy nhất có trạng thái block bị ảnh hưởng.
 
-        // Cập nhật các ô cùng hàng
-        for (int x = 0; x < columns; x++)
-        {
-            if (x == removedCell.x) continue;
-
-            BoardCell cell = grid[x * rows + removedCell.y];
-
-            if (x < removedCell.x)
-            {
-                cell.rightBlockers--;
-            }
-            else
-            {
-                cell.leftBlockers--;
-            }
-
-            if (cell.planet != null)
-            {
-                cell.planet.SetBlocked(!HasOpenDirection(cell));
-            }
-        }
-
-        // Cập nhật các ô cùng cột
-        for (int y = 0; y < rows; y++)
-        {
-            if (y == removedCell.y) continue;
-
-            BoardCell cell = grid[removedCell.x * rows + y];
-
-            if (y < removedCell.y)
-            {
-                cell.downBlockers--;
-            }
-            else
-            {
-                cell.upBlockers--;
-            }
-
-            if (cell.planet != null)
-            {
-                cell.planet.SetBlocked(!HasOpenDirection(cell));
-            }
-        }
+        RefreshPlanetState(GetNeighborCell(removedCell, -1, 0));
+        RefreshPlanetState(GetNeighborCell(removedCell, 1, 0));
+        RefreshPlanetState(GetNeighborCell(removedCell, 0, -1));
+        RefreshPlanetState(GetNeighborCell(removedCell, 0, 1));
     }
 
     // =====================================================
@@ -469,7 +408,10 @@ public class LevelManager : MonoBehaviour
     {
         foreach (PlanetPlacement placement in placements)
         {
-            GameObject obj = SpawnPrefab(planetPrefabs[placement.planetID], placement.cell.transform);
+            GameObject obj = SpawnPrefab(
+                planetPrefabs[placement.planetID],
+                placement.cell.transform
+            );
 
             Planet planet = obj.GetComponent<Planet>();
 
@@ -536,10 +478,12 @@ public class LevelManager : MonoBehaviour
                 parkingOccupied[i] = true;
                 target = parkingSlots[i];
 
-                UpdateBlockersAfterRemoval(cell);
-
+                // Đánh dấu ô đã trống trước khi cập nhật hàng xóm
                 cell.planet = null;
                 planetCells.Remove(planet);
+
+                // Cập nhật trạng thái 4 ô liền kề
+                UpdateBlockersAfterRemoval(cell);
 
                 return true;
             }
