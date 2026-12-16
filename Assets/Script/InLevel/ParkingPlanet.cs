@@ -1,4 +1,4 @@
-
+﻿
 using System.Collections;
 using UnityEngine;
 
@@ -17,6 +17,7 @@ public class ParkingPlanet : MonoBehaviour
     [SerializeField] private float forceMultiplier = 2f;
     [SerializeField] private float angularDamping = 2f;
     [SerializeField] private float stopThreshold = 0.1f;
+    [SerializeField] private float minTorque = 0.01f;
 
     private RectTransform rectTransform;
     private float angularVelocity;
@@ -67,7 +68,18 @@ public class ParkingPlanet : MonoBehaviour
         incomingDirection.Normalize();
 
         float torque = impactPoint.x * incomingDirection.y - impactPoint.y * incomingDirection.x;
+
+        Debug.Log($"[ParkingPlanet] Direction: {incomingDirection} | Impact: {impactPoint} | Torque: {torque}");
+
+        if (Mathf.Abs(torque) < minTorque)
+        {
+            Debug.Log("[ParkingPlanet] Torque quá nhỏ, không tạo chuyển động xoay.");
+            return;
+        }
+
         angularVelocity += torque * forceMultiplier;
+
+        Debug.Log($"[ParkingPlanet] Angular Velocity: {angularVelocity}");
 
         if (rotationCoroutine == null)
             rotationCoroutine = StartCoroutine(RotateWithInertia());
@@ -77,8 +89,11 @@ public class ParkingPlanet : MonoBehaviour
     {
         while (Mathf.Abs(angularVelocity) > stopThreshold)
         {
-            rectTransform.Rotate(0f, 0f, angularVelocity * Time.deltaTime);
+            float rotation = angularVelocity * Time.deltaTime;
+            rectTransform.Rotate(0f, 0f, rotation);
+
             angularVelocity *= Mathf.Exp(-angularDamping * Time.deltaTime);
+
             yield return null;
         }
 

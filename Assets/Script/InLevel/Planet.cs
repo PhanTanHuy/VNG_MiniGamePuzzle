@@ -86,6 +86,8 @@ public class Planet : MonoBehaviour
     private IEnumerator MoveToParking(RectTransform target)
     {
         isMoving = true;
+        Vector2 incomingDirection = (target.position - rectTransform.position).normalized;
+        Vector2 impactPoint = target.position;
 
         while (Vector3.Distance(rectTransform.position, target.position) > 1f)
         {
@@ -100,9 +102,7 @@ public class Planet : MonoBehaviour
 
         isMoving = false;
 
-        Vector2 incomingDirection = (target.position - rectTransform.position).normalized;
 
-        Vector2 impactPoint = target.position;
         LevelVisualEffect.Instance.AddForceSpinParkingPlanet(incomingDirection, impactPoint);
         LevelManager.Instance.OnPlanetParked(this);
     }
