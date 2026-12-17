@@ -222,7 +222,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 142529c3d7690e04984427d068efae0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovePlanet
-  moveSpeed: 4000
+  moveSpeed: 1000
+  imageSpritePlanet: {fileID: 0}
+  rotationSpeed: 50
   block: {fileID: 5174542415506591564}
 --- !u!1001 &2856736737417694060
 PrefabInstance:

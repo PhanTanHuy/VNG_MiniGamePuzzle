@@ -1,0 +1,346 @@
+fileFormatVersion: 2
+guid: 9b6cc8b95dd98db4e87aad189cbf12de
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3085910209660514044
+    second: LocXoaySpritesheet_0
+  - first:
+      213: -1639482050942728631
+    second: LocXoaySpritesheet_1
+  - first:
+      213: -2946468257525723899
+    second: LocXoaySpritesheet_2
+  - first:
+      213: 8162960600867606228
+    second: LocXoaySpritesheet_3
+  - first:
+      213: -4092783318052877662
+    second: LocXoaySpritesheet_4
+  - first:
+      213: -671660936046314992
+    second: LocXoaySpritesheet_5
+  - first:
+      213: 2395202147723406162
+    second: LocXoaySpritesheet_6
+  - first:
+      213: -4217345735460304217
+    second: LocXoaySpritesheet_7
+  - first:
+      213: -7975449660585375096
+    second: LocXoaySpritesheet_8
+  - first:
+      213: -6662872921880061030
+    second: LocXoaySpritesheet_9
+  - first:
+      213: 4141300981914807006
+    second: LocXoaySpritesheet_10
+  - first:
+      213: -2368015888130172372
+    second: LocXoaySpritesheet_11
+  - first:
+      213: 158021683099556161
+    second: LocXoaySpritesheet_12
+  - first:
+      213: 3723428001260448964
+    second: LocXoaySpritesheet_13
+  - first:
+      213: -8559154255894732443
+    second: LocXoaySpritesheet_14
+  - first:
+      213: -9036328072380582908
+    second: LocXoaySpritesheet_15
+  - first:
+      213: 7356057395945866760
+    second: LocXoaySpritesheet_16
+  - first:
+      213: -8856237956141634960
+    second: LocXoaySpritesheet_17
+  - first:
+      213: -8773887820727141816
+    second: LocXoaySpritesheet_18
+  - first:
+      213: -7680600387722761138
+    second: LocXoaySpritesheet_19
+  - first:
+      213: -3986576861338622361
+    second: LocXoaySpritesheet_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LocXoaySpritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 224
+        height: 756
+      alignment: 9
+      pivot: {x: 0.5825266, y: 0.49640408}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4011f60a305ac25d0800000000000000
+      internalID: -3085910209660514044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LocXoaySpritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 224
+        height: 756
+      alignment: 9
+      pivot: {x: 0.5461178, y: 0.49712327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9460ee1d2c36f39e0800000000000000
+      internalID: -1639482050942728631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LocXoaySpritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 224
+        height: 756
+      alignment: 9
+      pivot: {x: 0.5194179, y: 0.49856165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d07381bba0c17d0800000000000000
+      internalID: -2946468257525723899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LocXoaySpritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 224
+        height: 756
+      alignment: 9
+      pivot: {x: 0.49271828, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de0932da69a84170800000000000000
+      internalID: 8162960600867606228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LocXoaySpritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 224
+        height: 756
+      alignment: 9
+      pivot: {x: 0.45630917, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa40d8b1438337c0800000000000000
+      internalID: -4092783318052877662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LocXoaySpritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 224
+        height: 756
+      alignment: 9
+      pivot: {x: 0.45388195, y: 0.4985616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01af371ffe7cda6f0800000000000000
+      internalID: -671660936046314992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8ca22336e4113424fa69eea95eeddb90
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":224.0,"y":756.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      LocXoaySpritesheet_0: -3085910209660514044
+      LocXoaySpritesheet_1: -1639482050942728631
+      LocXoaySpritesheet_2: -2946468257525723899
+      LocXoaySpritesheet_3: 8162960600867606228
+      LocXoaySpritesheet_4: -4092783318052877662
+      LocXoaySpritesheet_5: -671660936046314992
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

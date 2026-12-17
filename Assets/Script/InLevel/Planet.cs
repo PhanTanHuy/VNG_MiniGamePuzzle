@@ -18,6 +18,7 @@ public class Planet : MonoBehaviour
 
     public int PlanetID { get; private set; }
     public bool IsBlocked { get; private set; }
+    public bool IsSecretPlanet { get; set; }
 
     private RectTransform rectTransform;
     private bool isMoving;
@@ -25,6 +26,7 @@ public class Planet : MonoBehaviour
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
+        imageSpritePlanet = transform.GetChild(0).GetComponentInChildren<Image>();
     }
 
     private void Update()
@@ -35,37 +37,42 @@ public class Planet : MonoBehaviour
         }
     }
 
-    public void Initialize(int id)
+    public void Initialize(int id, bool isSecretPlanet)
     {
         PlanetID = id;
         IsBlocked = false;
-        UpdateVisual();
+        IsSecretPlanet = isSecretPlanet;
+        block.SetActive(false);
     }
 
     public void SetBlocked(bool blocked)
     {
         if (IsBlocked == blocked) return;
-
         IsBlocked = blocked;
-        UpdateVisual();
+        if (IsBlocked) block.SetActive(true);
 
         if (IsBlocked) OnBlocked();
         else OnUnblocked();
     }
 
-    private void UpdateVisual()
-    {
-        if (block != null) block.SetActive(IsBlocked);
-    }
+  
 
     private void OnBlocked()
     {
         Debug.Log(name + " is Blocked!");
+        block.GetComponent<Animator>().enabled = false;
     }
 
     private void OnUnblocked()
     {
+        if (IsSecretPlanet)
+        {
+            block.SetActive(false);
+            return;
+        }
         Debug.Log(name + " is Unblocked!");
+        LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.MatXich, rectTransform.position);
+        block.GetComponent<Animator>().enabled = true;
     }
 
     public void OnPlanetClicked()

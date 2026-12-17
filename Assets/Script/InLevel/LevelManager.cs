@@ -53,14 +53,10 @@ public class LevelManager : MonoBehaviour
     private int leftRows;
     private int rightRows;
 
-    private RectTransform[] parkingSlots;
-    private bool[] parkingOccupied;
 
     private readonly Dictionary<Planet, BoardCell> planetCells =
         new Dictionary<Planet, BoardCell>();
 
-    private readonly List<Planet> parkedPlanets =
-        new List<Planet>();
 
     // =====================================================
     // INITIALIZATION
@@ -93,30 +89,15 @@ public class LevelManager : MonoBehaviour
         // Lấy các Transform từ LevelDesign
         Transform leftPlanets = currentLevelDesign.LeftPlanets;
         Transform rightPlanets = currentLevelDesign.RightPlanets;
-        Transform parkingParent = currentLevelDesign.ParkingParent;
+        ParkingPlanet parkingPlanet = currentLevelDesign.ParkingPlanet;
 
-        if (leftPlanets == null || rightPlanets == null || parkingParent == null)
+        if (leftPlanets == null || rightPlanets == null || parkingPlanet == null)
         {
-            Debug.LogError("LevelDesign is missing board references!");
+            Debug.LogError("LevelDesign is missing board or ParkingPlanet references!");
             return;
         }
 
-        // Cache Parking Slots sau khi Instantiate LevelDesign
-        CacheParkingSlots(parkingParent);
-
-        // Tạo màn chơi sau khi đã có đầy đủ references
         GenerateRandomLevel(leftPlanets, rightPlanets);
-    }
-
-    private void CacheParkingSlots(Transform parkingParent)
-    {
-        parkingSlots = new RectTransform[parkingParent.childCount];
-        parkingOccupied = new bool[parkingParent.childCount];
-
-        for (int i = 0; i < parkingParent.childCount; i++)
-        {
-            parkingSlots[i] = parkingParent.GetChild(i) as RectTransform;
-        }
     }
 
     // =====================================================
@@ -131,16 +112,13 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        if (parkingSlots == null || parkingSlots.Length < 3)
+        if (currentLevelDesign.ParkingPlanet.SlotCount < 3)
         {
             Debug.LogError("Parking must have at least 3 slots!");
             return;
         }
 
-        for (int i = 0; i < parkingOccupied.Length; i++)
-        {
-            parkingOccupied[i] = false;
-        }
+        currentLevelDesign.ParkingPlanet.ResetParking();
 
         leftGrid = CreateBoard(leftPlanets, PlanetSide.Left, out leftRows);
         rightGrid = CreateBoard(rightPlanets, PlanetSide.Right, out rightRows);
@@ -219,7 +197,7 @@ public class LevelManager : MonoBehaviour
     {
         List<int> solutionIDs = new List<int>();
 
-        int maxGroupsPerBatch = Mathf.Min(planetPrefabs.Length, parkingSlots.Length / 2);
+        int maxGroupsPerBatch = Mathf.Min(planetPrefabs.Length, currentLevelDesign.ParkingPlanet.SlotCount / 2);
 
         int remainingGroups = groupCount;
 
@@ -413,7 +391,7 @@ public class LevelManager : MonoBehaviour
                 continue;
             }
 
-            planet.Initialize(placement.planetID);
+            planet.Initialize(placement.planetID, placement.cell.secretPlanet != null);
 
             placement.cell.planet = planet;
             placement.cell.planned = false;
@@ -456,41 +434,32 @@ public class LevelManager : MonoBehaviour
     public bool TryGetParkingTarget(Planet planet, out RectTransform target)
     {
         target = null;
+
         if (!planetCells.TryGetValue(planet, out BoardCell cell))
-        {
             return false;
-        }
+
         if (cell.secretPlanet != null && !cell.secretPlanet.IsBroken)
         {
             Debug.Log("Planet is blocked by SecretPlanet!");
             return false;
         }
+
         if (!HasOpenDirection(cell))
         {
             Debug.Log("Planet is blocked!");
             return false;
         }
 
-        for (int i = 0; i < parkingSlots.Length; i++)
-        {
-            if (!parkingOccupied[i])
-            {
-                parkingOccupied[i] = true;
-                target = parkingSlots[i];
+        if (!currentLevelDesign.ParkingPlanet.TryGetAvailableSlot(out target))
+            return false;
 
-                cell.planet = null;
-                planetCells.Remove(planet);
+        cell.planet = null;
+        planetCells.Remove(planet);
 
-                BreakAdjacentSecretPlanets(cell);
+        BreakAdjacentSecretPlanets(cell);
+        UpdateBlockersAfterRemoval(cell);
 
-                UpdateBlockersAfterRemoval(cell);
-
-                return true;
-            }
-        }
-
-        Debug.Log("Parking is full!");
-        return false;
+        return true;
     }
 
 
@@ -521,51 +490,9 @@ public class LevelManager : MonoBehaviour
 
     public void OnPlanetParked(Planet planet)
     {
-        parkedPlanets.Add(planet);
+        bool isParkingFull = currentLevelDesign.ParkingPlanet.OnPlanetParked(planet);
 
-        List<Planet> matched = new List<Planet>();
-
-        foreach (Planet p in parkedPlanets)
-        {
-            if (p.PlanetID == planet.PlanetID)
-                matched.Add(p);
-
-            if (matched.Count == 3)
-                break;
-        }
-
-        if (matched.Count == 3)
-        {
-            foreach (Planet p in matched)
-            {
-                for (int i = 0; i < parkingSlots.Length; i++)
-                {
-                    if (p.transform.parent == parkingSlots[i])
-                    {
-                        parkingOccupied[i] = false;
-                        break;
-                    }
-                }
-
-                parkedPlanets.Remove(p);
-                Destroy(p.gameObject);
-            }
-
-            Debug.Log("Matched 3 planets!");
-        }
-
-        bool isParkingFull = true;
-
-        foreach (bool occupied in parkingOccupied)
-        {
-            if (!occupied)
-            {
-                isParkingFull = false;
-                break;
-            }
-        }
-
-        if (isParkingFull && matched.Count != 3)
+        if (isParkingFull)
         {
             if (gameOverPanel != null) gameOverPanel.SetActive(true);
 
@@ -586,10 +513,7 @@ public class LevelManager : MonoBehaviour
         ClearCellChildren(currentLevelDesign.LeftPlanets);
         ClearCellChildren(currentLevelDesign.RightPlanets);
 
-        foreach (RectTransform slot in parkingSlots)
-        {
-            ClearChildren(slot);
-        }
+        currentLevelDesign.ParkingPlanet.ClearParking();
     }
 
 
@@ -632,10 +556,6 @@ public class LevelManager : MonoBehaviour
         ClearBoardContents();
 
         planetCells.Clear();
-        parkedPlanets.Clear();
-
-        for (int i = 0; i < parkingOccupied.Length; i++)
-            parkingOccupied[i] = false;
 
         leftGrid = null;
         rightGrid = null;

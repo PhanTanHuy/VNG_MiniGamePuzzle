@@ -24,6 +24,7 @@ public class LevelDesign : MonoBehaviour
     public Transform LeftPlanets => leftPlanets;
     public Transform RightPlanets => rightPlanets;
     public Transform ParkingParent => parkingParent;
+    public ParkingPlanet ParkingPlanet { get; private set; }
 
     public int DifficultyLevel => difficultyLevel;
     public int PlanetTypeCount => planetTypeCount;
@@ -31,6 +32,11 @@ public class LevelDesign : MonoBehaviour
 
     private void Awake()
     {
+        ParkingPlanet = parkingParent != null ? parkingParent.GetComponent<ParkingPlanet>() : null;
+
+        if (ParkingPlanet == null)
+            Debug.LogError("LevelDesign: Không tìm thấy ParkingPlanet trên Parking Parent!");
+
         InitializeMeteorSprites();
     }
 
