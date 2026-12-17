@@ -1,0 +1,791 @@
+fileFormatVersion: 2
+guid: 824260efdd3681548b551585db57f599
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -117085276353687457
+    second: PlanetPixel_0
+  - first:
+      213: -2348663856497244707
+    second: PlanetPixel_1
+  - first:
+      213: -4005360229298311906
+    second: PlanetPixel_2
+  - first:
+      213: 5312183929713734901
+    second: PlanetPixel_3
+  - first:
+      213: -6351859981350439899
+    second: PlanetPixel_4
+  - first:
+      213: 4404517537600956872
+    second: PlanetPixel_5
+  - first:
+      213: -5727943225432580028
+    second: PlanetPixel_6
+  - first:
+      213: -3464485866403024957
+    second: PlanetPixel_7
+  - first:
+      213: -952355575167135419
+    second: PlanetPixel_8
+  - first:
+      213: -1840801683737784752
+    second: PlanetPixel_9
+  - first:
+      213: 7098870649263122785
+    second: PlanetPixel_10
+  - first:
+      213: 561600813743098569
+    second: PlanetPixel_11
+  - first:
+      213: 119699533095925314
+    second: PlanetPixel_12
+  - first:
+      213: -1678210269816079134
+    second: PlanetPixel_13
+  - first:
+      213: 6627314603867763948
+    second: PlanetPixel_14
+  - first:
+      213: 1036427013670356340
+    second: PlanetPixel_15
+  - first:
+      213: -2402337499332447231
+    second: PlanetPixel_16
+  - first:
+      213: 6714102093923599451
+    second: PlanetPixel_17
+  - first:
+      213: 7852139764542614280
+    second: PlanetPixel_18
+  - first:
+      213: 8965859805416294835
+    second: PlanetPixel_19
+  - first:
+      213: 8671754472202643099
+    second: PlanetPixel_20
+  - first:
+      213: 3587688180961966971
+    second: PlanetPixel_21
+  - first:
+      213: 6149283266167256033
+    second: PlanetPixel_22
+  - first:
+      213: 7511250538871672597
+    second: PlanetPixel_23
+  - first:
+      213: 8845040230764940211
+    second: PlanetPixel_24
+  - first:
+      213: -1346505551517392215
+    second: PlanetPixel_25
+  - first:
+      213: -1820605883999335091
+    second: PlanetPixel_26
+  - first:
+      213: -1566310419810683902
+    second: PlanetPixel_27
+  - first:
+      213: -614249833085777415
+    second: PlanetPixel_28
+  - first:
+      213: 7205948333229682031
+    second: PlanetPixel_29
+  - first:
+      213: -7983017084503507070
+    second: PlanetPixel_30
+  - first:
+      213: 147281412488286708
+    second: PlanetPixel_31
+  - first:
+      213: -7977050215746817055
+    second: PlanetPixel_32
+  - first:
+      213: -7561985396957650783
+    second: PlanetPixel_33
+  - first:
+      213: -6441334221502271723
+    second: PlanetPixel_34
+  - first:
+      213: -6565051182934422973
+    second: PlanetPixel_35
+  - first:
+      213: 3581100546052444814
+    second: PlanetPixel_36
+  - first:
+      213: 5458468172069698220
+    second: PlanetPixel_37
+  - first:
+      213: 1400065590987550903
+    second: PlanetPixel_38
+  - first:
+      213: -893820828199463556
+    second: PlanetPixel_39
+  - first:
+      213: -1651980928380883825
+    second: PlanetPixel_40
+  - first:
+      213: -5675679887671066604
+    second: PlanetPixel_41
+  - first:
+      213: -5020903880337840893
+    second: PlanetPixel_42
+  - first:
+      213: -6398808131025531119
+    second: PlanetPixel_43
+  - first:
+      213: -2643667341238713058
+    second: PlanetPixel_44
+  - first:
+      213: -7414990210042433208
+    second: PlanetPixel_45
+  - first:
+      213: -8608540997069210005
+    second: PlanetPixel_46
+  - first:
+      213: -766903167179839096
+    second: PlanetPixel_47
+  - first:
+      213: 2124754282698102549
+    second: PlanetPixel_48
+  - first:
+      213: -5795437189037886125
+    second: PlanetPixel_49
+  - first:
+      213: 6267821128076320424
+    second: PlanetPixel_50
+  - first:
+      213: -4674327779764064896
+    second: PlanetPixel_51
+  - first:
+      213: 7000050952732615804
+    second: PlanetPixel_52
+  - first:
+      213: -2856280382076955684
+    second: PlanetPixel_53
+  - first:
+      213: -7419605426047072692
+    second: PlanetPixel_54
+  - first:
+      213: -2781468817141079445
+    second: PlanetPixel_55
+  - first:
+      213: -7771744470588950787
+    second: PlanetPixel_56
+  - first:
+      213: 5282544319352658282
+    second: PlanetPixel_57
+  - first:
+      213: -5220203916317722218
+    second: PlanetPixel_58
+  - first:
+      213: -513787547342572338
+    second: PlanetPixel_59
+  - first:
+      213: 1484861471653855413
+    second: PlanetPixel_60
+  - first:
+      213: 2260172592602849075
+    second: PlanetPixel_61
+  - first:
+      213: 5983134446505708410
+    second: PlanetPixel_62
+  - first:
+      213: 7861632738431214767
+    second: PlanetPixel_63
+  - first:
+      213: -1651265816945194289
+    second: PlanetPixel_64
+  - first:
+      213: -4103550949978998226
+    second: PlanetPixel_65
+  - first:
+      213: -7042329817835746893
+    second: PlanetPixel_66
+  - first:
+      213: 7044312425129473102
+    second: PlanetPixel_67
+  - first:
+      213: -5222254941952994115
+    second: PlanetPixel_68
+  - first:
+      213: -7508963235634098122
+    second: PlanetPixel_69
+  - first:
+      213: -5929834028851281316
+    second: PlanetPixel_70
+  - first:
+      213: 2358335947842142229
+    second: PlanetPixel_71
+  - first:
+      213: -2013022840381708935
+    second: PlanetPixel_72
+  - first:
+      213: -3546308294049475621
+    second: PlanetPixel_73
+  - first:
+      213: 5818759221503821774
+    second: PlanetPixel_74
+  - first:
+      213: 3668519713890923872
+    second: PlanetPixel_75
+  - first:
+      213: 2359297194444778596
+    second: PlanetPixel_76
+  - first:
+      213: -1502848746239185723
+    second: PlanetPixel_77
+  - first:
+      213: -694145323305518596
+    second: PlanetPixel_78
+  - first:
+      213: -4184986779174883703
+    second: PlanetPixel_79
+  - first:
+      213: -6665448762708430194
+    second: PlanetPixel_80
+  - first:
+      213: -458696525008962587
+    second: PlanetPixel_81
+  - first:
+      213: -1203194680205608211
+    second: PlanetPixel_82
+  - first:
+      213: -8402700988664353019
+    second: PlanetPixel_83
+  - first:
+      213: -5224288751867410306
+    second: PlanetPixel_84
+  - first:
+      213: 6651037615706568049
+    second: PlanetPixel_85
+  - first:
+      213: 8702956373301030221
+    second: PlanetPixel_86
+  - first:
+      213: 3055701496738983528
+    second: PlanetPixel_87
+  - first:
+      213: -6487907850585246867
+    second: PlanetPixel_88
+  - first:
+      213: 2676861474693778692
+    second: PlanetPixel_89
+  - first:
+      213: -2256366616537936848
+    second: PlanetPixel_90
+  - first:
+      213: 1767096757165008452
+    second: PlanetPixel_91
+  - first:
+      213: -6627183898176454739
+    second: PlanetPixel_92
+  - first:
+      213: 3476767980023704600
+    second: PlanetPixel_93
+  - first:
+      213: -434684019880810007
+    second: PlanetPixel_94
+  - first:
+      213: 8813848525737616759
+    second: PlanetPixel_95
+  - first:
+      213: -5003716933397720712
+    second: PlanetPixel_96
+  - first:
+      213: 4568726217541767670
+    second: PlanetPixel_97
+  - first:
+      213: 788674287739421664
+    second: PlanetPixel_98
+  - first:
+      213: 3955792603762565089
+    second: PlanetPixel_99
+  - first:
+      213: -3848347927122043568
+    second: PlanetPixel_100
+  - first:
+      213: 4007727765199503964
+    second: PlanetPixel_101
+  - first:
+      213: -2289657402999229230
+    second: PlanetPixel_102
+  - first:
+      213: 8582850718925221882
+    second: PlanetPixel_103
+  - first:
+      213: 5632109393766656695
+    second: PlanetPixel_104
+  - first:
+      213: 8800852893687907933
+    second: PlanetPixel_105
+  - first:
+      213: 4548254256890806382
+    second: PlanetPixel_106
+  - first:
+      213: 7902216286581506556
+    second: PlanetPixel_107
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlanetPixel_0
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 668
+        width: 244
+        height: 244
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50928ebf87006ef0800000000000000
+      internalID: -117085276353687457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_1
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 689
+        width: 197
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd5cea09aaed76fd0800000000000000
+      internalID: -2348663856497244707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_2
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 687
+        width: 201
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d623fb71a1a68c0800000000000000
+      internalID: -4005360229298311906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_3
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 687
+        width: 203
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f43020932ba8b940800000000000000
+      internalID: 5312183929713734901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_4
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 686
+        width: 201
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7353d7d3d7fbd78428ade968eada6abe
+      internalID: -1694041438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 388
+        width: 223
+        height: 223
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bb9236830dd5d74d8c4f5c32cba184c
+      internalID: -1310348720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_6
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 396
+        width: 287
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be42b1b36340a3e48a8dc79266f9b605
+      internalID: -924490449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_7
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 398
+        width: 195
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89fea237b316b5449a3a50c88e3b4f55
+      internalID: -1244760354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_8
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 397
+        width: 199
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 908248d0683a4ee4998842c5e362fc51
+      internalID: -2014809784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_9
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 397
+        width: 194
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd9d8dd822157514a8ed31327fde2482
+      internalID: -330253824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_10
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 114
+        width: 191
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44c1620ae4bae4b4dbd6689861d65e52
+      internalID: -1599387243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_11
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 111
+        width: 206
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e2eb3a1f7f473b48830838661d2ac45
+      internalID: 1520511558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_12
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 112
+        width: 198
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80439b77d4f8a7c4281a96a173e123f9
+      internalID: -99363024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlanetPixel_13
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 113
+        width: 197
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc6ba9e49258f0b4da1dcd7b734112ef
+      internalID: -1594033346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0fce3f9d141c6bd48bdc00c17f79d69b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":768.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PlanetPixel_0: -117085276353687457
+      PlanetPixel_1: -2348663856497244707
+      PlanetPixel_10: -1599387243
+      PlanetPixel_11: 1520511558
+      PlanetPixel_12: -99363024
+      PlanetPixel_13: -1594033346
+      PlanetPixel_2: -4005360229298311906
+      PlanetPixel_3: 5312183929713734901
+      PlanetPixel_4: -1694041438
+      PlanetPixel_5: -1310348720
+      PlanetPixel_6: -924490449
+      PlanetPixel_7: -1244760354
+      PlanetPixel_8: -2014809784
+      PlanetPixel_9: -330253824
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

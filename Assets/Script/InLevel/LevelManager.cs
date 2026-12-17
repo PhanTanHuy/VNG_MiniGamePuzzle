@@ -33,7 +33,7 @@ public class LevelManager : MonoBehaviour
         public Planet planet;
         public SecretPlanet secretPlanet;
 
-        public bool Occupied => isRock || planned || (secretPlanet != null && !secretPlanet.IsBroken) || planet != null;
+        public bool Occupied => isRock || planned || planet != null;
     }
 
     private enum PlanetSide
