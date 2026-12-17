@@ -1,16 +1,27 @@
-using UnityEngine;
 
+using UnityEngine;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(Button))]
 public class ButtonSFX : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Button button;
+
+    private void OnEnable()
     {
-        
+        button = GetComponent<Button>();
+        button.onClick.AddListener(PlayClickSFX);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDisable()
     {
-        
+        if (button != null)
+            button.onClick.RemoveListener(PlayClickSFX);
+    }
+
+    private void PlayClickSFX()
+    {
+        if (SFXManager.Instance != null)
+            SFXManager.Instance.PlayButtonClick();
     }
 }

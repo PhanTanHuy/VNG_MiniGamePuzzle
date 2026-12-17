@@ -10,7 +10,8 @@ public enum SFXType
     PanelLose,
     ButtonClick,
     GenerationMap,
-    PlanetClick
+    PlanetClick,
+    beforeMatch
 }
 
 [RequireComponent(typeof(AudioSource))]
@@ -19,7 +20,7 @@ public class SFXManager : MonoBehaviour
     public static SFXManager Instance { get; private set; }
 
     [Header("Audio Clips")]
-    [SerializeField] private AudioClip matched;
+    [SerializeField] private AudioClip matched, beforeMatch;
     [SerializeField] private AudioClip parked;
     [SerializeField] private AudioClip panelWin;
     [SerializeField] private AudioClip panelLose;
@@ -73,6 +74,8 @@ public class SFXManager : MonoBehaviour
             SFXType.PanelLose => panelLose,
             SFXType.GenerationMap => generationMap,
             SFXType.PlanetClick => planetClick,
+            SFXType.beforeMatch => beforeMatch,
+
             _ => null
         };
     }

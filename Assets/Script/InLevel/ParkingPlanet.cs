@@ -373,7 +373,7 @@ public class ParkingPlanet : MonoBehaviour
         List<RectTransform> transforms = new List<RectTransform>();
         List<Vector3> originalScales = new List<Vector3>();
         List<Vector3> originalPositions = new List<Vector3>();
-
+        SFXManager.Instance.Play(SFXType.beforeMatch);
         // 1. Tách hành tinh khỏi các parking slot
         foreach (Planet planet in planets)
         {
