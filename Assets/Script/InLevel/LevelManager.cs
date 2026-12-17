@@ -127,6 +127,7 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("Parking must have at least 3 slots!");
             yield break;
         }
+        SFXManager.Instance.Play(SFXType.GenerationMap);
 
         // Lưu scale gốc và đưa các ô ngoài cùng về scale 0.
         if (LevelVisualEffect.Instance != null)
@@ -533,6 +534,7 @@ public class LevelManager : MonoBehaviour
         if (isParkingFull)
         {
             ShowResultPanel(gameOverPanel, 2.5f);
+            SFXManager.Instance.Play(SFXType.PanelLose, 2.5f);
             Debug.Log("GAME OVER!");
         }
     }
@@ -689,7 +691,10 @@ public class LevelManager : MonoBehaviour
         if (GameManager.Instance == null) return;
 
         if (GameManager.Instance.HasNextLevel)
+        {
             ShowResultPanel(levelCompletePanel, 2.5f);
+            SFXManager.Instance.Play(SFXType.PanelWin, 2.5f);
+        }
         else
             ShowResultPanel(allLevelsCompletePanel, 2.5f);
     }

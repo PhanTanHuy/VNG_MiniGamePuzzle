@@ -81,6 +81,7 @@ public class Planet : MonoBehaviour
         if (LevelManager.Instance == null) return;
         if (!LevelManager.Instance.TryGetParkingTarget(this, out RectTransform target)) return;
 
+        SFXManager.Instance.Play(SFXType.PlanetClick);
         StartCoroutine(MoveToParking(target));
     }
 

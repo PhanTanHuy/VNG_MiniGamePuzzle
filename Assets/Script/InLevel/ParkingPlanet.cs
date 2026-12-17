@@ -315,6 +315,7 @@ public class ParkingPlanet : MonoBehaviour
 
         LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.Parked, planet.rectTransform.position);
         ShakeCam.Instance.Shake(0.2f, 1f);
+        SFXManager.Instance.Play(SFXType.Parked);
 
         List<Planet> matched = new List<Planet>();
 
@@ -476,6 +477,7 @@ public class ParkingPlanet : MonoBehaviour
 
         LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.Matched, rectTransform.position);
         ShakeCam.Instance.Shake(0.35f, 2f);
+        SFXManager.Instance.Play(SFXType.Matched);
 
         // 9. Xóa 3 hành tinh
         foreach (RectTransform planetTransform in transforms)

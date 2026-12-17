@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 
 public enum SFXType
@@ -8,7 +9,8 @@ public enum SFXType
     PanelWin,
     PanelLose,
     ButtonClick,
-    GenerationMap
+    GenerationMap,
+    PlanetClick
 }
 
 [RequireComponent(typeof(AudioSource))]
@@ -23,6 +25,7 @@ public class SFXManager : MonoBehaviour
     [SerializeField] private AudioClip panelLose;
     [SerializeField] private AudioClip buttonClick;
     [SerializeField] private AudioClip generationMap;
+    [SerializeField] private AudioClip planetClick;
 
     private AudioSource audioSource;
 
@@ -41,18 +44,36 @@ public class SFXManager : MonoBehaviour
 
     public void Play(SFXType type)
     {
-        AudioClip clip = type switch
+        AudioClip clip = GetClip(type);
+        if (clip != null) audioSource.PlayOneShot(clip);
+    }
+
+    public void Play(SFXType type, float time)
+    {
+        StartCoroutine(PlayDelayed(type, time));
+    }
+
+    private IEnumerator PlayDelayed(SFXType type, float time)
+    {
+        yield return new WaitForSeconds(Mathf.Max(0f, time));
+        Play(type);
+    }
+    public void PlayButtonClick()
+    {
+        audioSource.PlayOneShot(buttonClick);
+    }
+
+    private AudioClip GetClip(SFXType type)
+    {
+        return type switch
         {
             SFXType.Matched => matched,
             SFXType.Parked => parked,
             SFXType.PanelWin => panelWin,
             SFXType.PanelLose => panelLose,
-            SFXType.ButtonClick => buttonClick,
             SFXType.GenerationMap => generationMap,
+            SFXType.PlanetClick => planetClick,
             _ => null
         };
-
-        if (clip != null)
-            audioSource.PlayOneShot(clip);
     }
 }
