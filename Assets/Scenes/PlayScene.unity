@@ -512,63 +512,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &636985275
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -108.68064
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 11.7249
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 682102304221689731, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7659430259270289918, guid: f4724ba309552f24795f2031e041966d, type: 3}
-      propertyPath: m_Name
-      value: MatXich
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f4724ba309552f24795f2031e041966d, type: 3}
 --- !u!1 &784587227
 GameObject:
   m_ObjectHideFlags: 0
@@ -1092,13 +1035,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51e994c2626cc0b47a11c7a149c756c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  levelDesignPrefab: {fileID: 7989359325414870605, guid: 8fc3c2d5863fb8b4d82a000a89f6f18d, type: 3}
+  levelDesignPrefab: {fileID: 7989359325414870605, guid: c15cbb1886e63f641b7b3635c6a5f211, type: 3}
   currentLevelDesign: {fileID: 0}
   planetPrefabs:
   - {fileID: 9085388830719649310, guid: ff501635d0c9ef74ea545ed0d8c8ab8c, type: 3}
+  - {fileID: 9085388830719649310, guid: 76b80c5f66d490746811704c1e550342, type: 3}
   - {fileID: 9085388830719649310, guid: 198dea777f012ad4d882c7df4fa4f194, type: 3}
   - {fileID: 9085388830719649310, guid: 1267c7ad6655f0b419e3218ad77bc71a, type: 3}
   - {fileID: 9085388830719649310, guid: 8ed02f3a51c63c14e9dc81b4b324e2db, type: 3}
+  - {fileID: 9085388830719649310, guid: 412209a5aec746b499e0199572cbecea, type: 3}
+  - {fileID: 9085388830719649310, guid: b963d6d07640aef428deee8f4f11ccb4, type: 3}
+  - {fileID: 9085388830719649310, guid: 8d498660c8191284da20e164c8970656, type: 3}
+  - {fileID: 9085388830719649310, guid: 70f97794f6cf5e74598209b3552ce581, type: 3}
   - {fileID: 9085388830719649310, guid: a62e6bb86dde26c41985242e2bc510f5, type: 3}
   columns: 4
   gameOverPanel: {fileID: 1791207922}
@@ -6527,7 +6475,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9127166397561736617, guid: 8fc3c2d5863fb8b4d82a000a89f6f18d, type: 3}
       propertyPath: m_Name
-      value: LevelDesign
+      value: LevelDesignExample
       objectReference: {fileID: 0}
     - target: {fileID: 9127166397561736617, guid: 8fc3c2d5863fb8b4d82a000a89f6f18d, type: 3}
       propertyPath: m_IsActive
@@ -6549,4 +6497,3 @@ SceneRoots:
   - {fileID: 1936112481}
   - {fileID: 4589984754888872474}
   - {fileID: 1300311473}
-  - {fileID: 636985275}

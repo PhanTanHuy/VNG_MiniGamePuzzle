@@ -3869,7 +3869,7 @@ GameObject:
   - component: {fileID: 377564393483866946}
   - component: {fileID: 7989359325414870605}
   m_Layer: 5
-  m_Name: LevelDesign
+  m_Name: LevelDesign 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3919,7 +3919,7 @@ MonoBehaviour:
   - {fileID: -1594033346, guid: 824260efdd3681548b551585db57f599, type: 3}
   - {fileID: -1940333208, guid: 824260efdd3681548b551585db57f599, type: 3}
   difficultyLevel: 1
-  planetTypeCount: 5
+  planetTypeCount: 6
   generationDifficulty: 0.5
 --- !u!1001 &352173404744323990
 PrefabInstance:
