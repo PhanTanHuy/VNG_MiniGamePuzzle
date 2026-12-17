@@ -87,7 +87,7 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("LevelManager: Không tìm thấy GameManager!");
             yield break;
         }
-        currentLevelDesign.ParkingPlanet.PlayInitialAnimation();
+        if (currentLevelDesign != null) currentLevelDesign.ParkingPlanet.PlayInitialAnimation();
         LevelDesign levelPrefab = GameManager.Instance.GetCurrentLevel();
 
         if (levelPrefab == null) yield break;
