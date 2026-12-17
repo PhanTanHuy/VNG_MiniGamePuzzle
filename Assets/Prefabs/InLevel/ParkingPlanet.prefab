@@ -263,6 +263,8 @@ MonoBehaviour:
   mergeBounceScale: 1.15
   mergeBounceDuration: 0.15
   mergeShrinkDuration: 0.2
+  warningColor: {r: 1, g: 0, b: 0, a: 1}
+  blinkSpeed: 6
 --- !u!1 &1249625965306472431
 GameObject:
   m_ObjectHideFlags: 0

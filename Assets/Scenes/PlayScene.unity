@@ -3014,8 +3014,6 @@ MonoBehaviour:
   levelCompletePanel: {fileID: 1433610997}
   allLevelsCompletePanel: {fileID: 0}
   levelDesignP: {fileID: 410138512}
-  resultPanelDelay: 2.5
-  resultPanelScaleDuration: 0.35
 --- !u!114 &1720435067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3071,8 +3069,8 @@ RectTransform:
   m_GameObject: {fileID: 1755931936}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2.81, y: 2.81, z: 2.81}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 392350110}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
