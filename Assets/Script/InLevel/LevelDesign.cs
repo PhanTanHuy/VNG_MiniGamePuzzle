@@ -1,5 +1,6 @@
 ﻿
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LevelDesign : MonoBehaviour
 {
@@ -7,6 +8,9 @@ public class LevelDesign : MonoBehaviour
     [SerializeField] private Transform leftPlanets;
     [SerializeField] private Transform rightPlanets;
     [SerializeField] private Transform parkingParent;
+
+    [Header("Meteor Sprites")]
+    [SerializeField] private Sprite[] meteorSprites;
 
     [Header("Difficulty Settings")]
     [SerializeField] private int difficultyLevel = 1;
@@ -25,4 +29,35 @@ public class LevelDesign : MonoBehaviour
     public int PlanetTypeCount => planetTypeCount;
     public float GenerationDifficulty => generationDifficulty;
 
+    private void Awake()
+    {
+        InitializeMeteorSprites();
+    }
+
+    private void InitializeMeteorSprites()
+    {
+        if (meteorSprites == null || meteorSprites.Length == 0)
+        {
+            Debug.LogWarning("LevelDesign: Chưa gán Meteor Sprites!");
+            return;
+        }
+
+        ApplyRandomMeteorSprites(leftPlanets);
+        ApplyRandomMeteorSprites(rightPlanets);
+    }
+
+    private void ApplyRandomMeteorSprites(Transform parent)
+    {
+        if (parent == null) return;
+
+        foreach (Transform child in parent)
+        {
+            Image image = child.GetComponent<Image>();
+
+            if (image == null || !image.enabled) continue;
+
+            image.sprite = meteorSprites[Random.Range(0, meteorSprites.Length)];
+            image.enabled = true;
+        }
+    }
 }
