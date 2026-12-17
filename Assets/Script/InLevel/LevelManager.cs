@@ -14,7 +14,6 @@ public class LevelManager : MonoBehaviour
 
     [Header("Planet Prefabs")]
     [SerializeField] private GameObject[] planetPrefabs;
-    [SerializeField] private GameObject rockPrefab;
 
     [Header("Generation Settings")]
     [SerializeField] private int columns = 4;
@@ -126,7 +125,7 @@ public class LevelManager : MonoBehaviour
 
     private void GenerateRandomLevel(Transform leftPlanets, Transform rightPlanets)
     {
-        if (planetPrefabs == null || planetPrefabs.Length == 0 || rockPrefab == null)
+        if (planetPrefabs == null || planetPrefabs.Length == 0)
         {
             Debug.LogError("Missing Planet Prefabs or Rock Prefab!");
             return;
@@ -302,10 +301,6 @@ public class LevelManager : MonoBehaviour
                 cell.secretPlanet.ResetSecretPlanet();
 
             grid[i] = cell;
-
-            if (cell.isRock)
-                SpawnPrefab(rockPrefab, cellTransform);
-
         }
 
         return grid;
