@@ -42,9 +42,8 @@ public class ParkingPlanet : MonoBehaviour
     [SerializeField] private Color warningColor = Color.red;
     [SerializeField] private float blinkSpeed = 3f;
 
-    private Image[] parkingSlotImages;
-    private Color[] originalSlotColors;
     private Coroutine warningCoroutine;
+    private readonly List<Image> warningImages = new List<Image>();
 
     private RectTransform rectTransform;
     private RectTransform[] parkingSlots;
@@ -82,19 +81,83 @@ public class ParkingPlanet : MonoBehaviour
     {
         PlayInitialAnimation();
     }
-    private IEnumerator BlinkLastParkingSlots()
+    private void UpdateParkingWarning()
+    {
+        int availableCount = 0;
+
+        foreach (bool occupied in parkingOccupied)
+        {
+            if (!occupied)
+                availableCount++;
+        }
+
+        if (availableCount <= 2 && availableCount > 0)
+        {
+            List<Image> images = new List<Image>();
+
+            for (int i = 0; i < parkingSlots.Length; i++)
+            {
+                if (parkingOccupied[i]) continue;
+
+                Image image = parkingSlots[i].GetComponentInChildren<Image>(true);
+
+                if (image != null)
+                    images.Add(image);
+            }
+
+            StartParkingWarning(images);
+        }
+        else
+        {
+            StopParkingWarning();
+        }
+    }
+
+    private void StartFullParkingWarning()
+    {
+        List<Image> images = new List<Image>();
+
+        foreach (RectTransform slot in parkingSlots)
+        {
+            if (slot == null) continue;
+
+            Planet planet = slot.GetComponentInChildren<Planet>(true);
+
+            if (planet == null) continue;
+
+            Image[] planetImages = planet.GetComponentsInChildren<Image>(true);
+
+            foreach (Image image in planetImages)
+            {
+                if (image != null && !images.Contains(image))
+                    images.Add(image);
+            }
+        }
+
+        StartParkingWarning(images);
+    }
+
+    private void StartParkingWarning(List<Image> images)
+    {
+        StopParkingWarning();
+
+        if (images == null || images.Count == 0) return;
+
+        warningImages.AddRange(images);
+        warningCoroutine = StartCoroutine(BlinkWarningImages());
+    }
+
+    private IEnumerator BlinkWarningImages()
     {
         while (true)
         {
             float t = Mathf.PingPong(Time.time * blinkSpeed, 1f);
-            Color blinkColor = Color.Lerp(Color.white, warningColor, t);
+            Color currentColor = Color.Lerp(Color.white, warningColor, t);
 
-            for (int i = 0; i < parkingSlots.Length; i++)
+            foreach (Image image in warningImages)
             {
-                if (parkingOccupied[i] || parkingSlotImages[i] == null)
-                    continue;
-
-                parkingSlotImages[i].color = Color.Lerp(originalSlotColors[i], blinkColor, t);
+                if (image != null)
+                    image.color = currentColor;
             }
 
             yield return null;
@@ -109,46 +172,13 @@ public class ParkingPlanet : MonoBehaviour
             warningCoroutine = null;
         }
 
-        if (parkingSlotImages == null) return;
-
-        for (int i = 0; i < parkingSlotImages.Length; i++)
+        foreach (Image image in warningImages)
         {
-            if (parkingSlotImages[i] != null)
-                parkingSlotImages[i].color = originalSlotColors[i];
-        }
-    }
-    private void UpdateParkingWarning()
-    {
-        int availableCount = 0;
-
-        foreach (bool occupied in parkingOccupied)
-        {
-            if (!occupied)
-                availableCount++;
+            if (image != null)
+                image.color = Color.white;
         }
 
-        if (availableCount <= 2 && availableCount > 0)
-        {
-            if (warningCoroutine == null)
-                warningCoroutine = StartCoroutine(BlinkLastParkingSlots());
-        }
-        else
-        {
-            StopParkingWarning();
-        }
-    }
-    private void CacheParkingSlotImages()
-    {
-        parkingSlotImages = new Image[parkingSlots.Length];
-        originalSlotColors = new Color[parkingSlots.Length];
-
-        for (int i = 0; i < parkingSlots.Length; i++)
-        {
-            parkingSlotImages[i] = parkingSlots[i].GetComponentInChildren<Image>(true);
-
-            if (parkingSlotImages[i] != null)
-                originalSlotColors[i] = parkingSlotImages[i].color;
-        }
+        warningImages.Clear();
     }
     public void PlayInitialAnimation()
     {
@@ -253,8 +283,6 @@ public class ParkingPlanet : MonoBehaviour
 
         for (int i = 0; i < childCount; i++)
             parkingSlots[i] = rectTransform.GetChild(i) as RectTransform;
-
-        CacheParkingSlotImages();
     }
 
     public bool TryGetAvailableSlot(out RectTransform target)
@@ -284,7 +312,9 @@ public class ParkingPlanet : MonoBehaviour
         if (planet == null) return IsFull;
 
         parkedPlanets.Add(planet);
+
         LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.Parked, planet.rectTransform.position);
+        ShakeCam.Instance.Shake(0.2f, 1f);
 
         List<Planet> matched = new List<Planet>();
 
@@ -298,6 +328,8 @@ public class ParkingPlanet : MonoBehaviour
 
         if (matched.Count == 3)
         {
+            StopParkingWarning();
+
             foreach (Planet p in matched)
                 ReleaseSlot(p);
 
@@ -307,6 +339,12 @@ public class ParkingPlanet : MonoBehaviour
             StartCoroutine(MergePlanetsAnimation(matched));
 
             Debug.Log("Matched 3 planets!");
+        }
+
+        if (IsFull)
+        {
+            StartFullParkingWarning();
+            Debug.Log("PARKING FULL - NO MATCH!");
         }
 
         return IsFull;
@@ -437,6 +475,7 @@ public class ParkingPlanet : MonoBehaviour
         yield return ScaleMergeAnimation(transforms, originalScales, mergeBounceScale, 0f, mergeShrinkDuration);
 
         LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.Matched, rectTransform.position);
+        ShakeCam.Instance.Shake(0.35f, 2f);
 
         // 9. Xóa 3 hành tinh
         foreach (RectTransform planetTransform in transforms)

@@ -1,0 +1,257 @@
+fileFormatVersion: 2
+guid: 5c6b21d1c7aae1342983a427cb25fc67
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7564997713910450843
+    second: blackhole_0
+  - first:
+      213: -7323553459164826787
+    second: blackhole_1
+  - first:
+      213: 4429963234830844322
+    second: blackhole_2
+  - first:
+      213: 3241792956594524351
+    second: blackhole_3
+  - first:
+      213: -7374117600682607115
+    second: blackhole_4
+  - first:
+      213: 4828685688478822972
+    second: blackhole_5
+  - first:
+      213: 5858178975182923983
+    second: blackhole_6
+  - first:
+      213: -6505506322799919243
+    second: blackhole_7
+  - first:
+      213: -5875646876681383357
+    second: blackhole_8
+  - first:
+      213: 6613461180541849896
+    second: blackhole_9
+  - first:
+      213: -3687673184434018776
+    second: blackhole_10
+  - first:
+      213: 3914558108450093808
+    second: blackhole_11
+  - first:
+      213: -910031311680470863
+    second: blackhole_12
+  - first:
+      213: 6274697149311258642
+    second: blackhole_13
+  - first:
+      213: -3251657896980012250
+    second: blackhole_14
+  - first:
+      213: -1965317669114235589
+    second: blackhole_15
+  - first:
+      213: -8722585707223610138
+    second: blackhole_16
+  - first:
+      213: -8676035784625600187
+    second: blackhole_17
+  - first:
+      213: 2417309413551293684
+    second: blackhole_18
+  - first:
+      213: 2814236144599588210
+    second: blackhole_19
+  - first:
+      213: -215369039681155868
+    second: blackhole_20
+  - first:
+      213: -8277583538955904321
+    second: blackhole_21
+  - first:
+      213: 7668003721246516298
+    second: blackhole_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: blackhole_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 146
+        width: 1024
+        height: 802
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565b9b709aab30790800000000000000
+      internalID: -7564997713910450843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 602cb00b66ae94e46b738e942676a160
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      blackhole_0: -7564997713910450843
+      blackhole_1: -7323553459164826787
+      blackhole_10: -3687673184434018776
+      blackhole_11: 3914558108450093808
+      blackhole_12: -910031311680470863
+      blackhole_13: 6274697149311258642
+      blackhole_14: -3251657896980012250
+      blackhole_15: -1965317669114235589
+      blackhole_16: -8722585707223610138
+      blackhole_17: -8676035784625600187
+      blackhole_18: 2417309413551293684
+      blackhole_19: 2814236144599588210
+      blackhole_2: 4429963234830844322
+      blackhole_20: -215369039681155868
+      blackhole_21: -8277583538955904321
+      blackhole_22: 7668003721246516298
+      blackhole_3: 3241792956594524351
+      blackhole_4: -7374117600682607115
+      blackhole_5: 4828685688478822972
+      blackhole_6: 5858178975182923983
+      blackhole_7: -6505506322799919243
+      blackhole_8: -5875646876681383357
+      blackhole_9: 6613461180541849896
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1001 @@
+fileFormatVersion: 2
+guid: 9d3e3905d0b5a984c8b602cee3c970ea
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3275783750034703994
+    second: TenGame_0
+  - first:
+      213: 4021118927441397316
+    second: TenGame_1
+  - first:
+      213: -8225189374969731172
+    second: TenGame_2
+  - first:
+      213: -399101300228503494
+    second: TenGame_3
+  - first:
+      213: -4087328964258318858
+    second: TenGame_4
+  - first:
+      213: 3569634066661823755
+    second: TenGame_5
+  - first:
+      213: -5256275701530678654
+    second: TenGame_6
+  - first:
+      213: -5398562998092585648
+    second: TenGame_7
+  - first:
+      213: -4750138503193144236
+    second: TenGame_8
+  - first:
+      213: -9142795419509008867
+    second: TenGame_9
+  - first:
+      213: 5436062765713180855
+    second: TenGame_10
+  - first:
+      213: 5253172334928723739
+    second: TenGame_11
+  - first:
+      213: 1330160479027170059
+    second: TenGame_12
+  - first:
+      213: -7457831817000160994
+    second: TenGame_13
+  - first:
+      213: -6920659192327730665
+    second: TenGame_14
+  - first:
+      213: -6855543084732867130
+    second: TenGame_15
+  - first:
+      213: 7271533301843407318
+    second: TenGame_16
+  - first:
+      213: -292319044782845849
+    second: TenGame_17
+  - first:
+      213: -3795347525648220046
+    second: TenGame_18
+  - first:
+      213: -4387799262340102207
+    second: TenGame_19
+  - first:
+      213: 1423224861460446163
+    second: TenGame_20
+  - first:
+      213: -5278724944756201044
+    second: TenGame_21
+  - first:
+      213: -2320102448921296395
+    second: TenGame_22
+  - first:
+      213: 2885313250933175751
+    second: TenGame_23
+  - first:
+      213: -3746629098345481589
+    second: TenGame_24
+  - first:
+      213: -2502449566040635880
+    second: TenGame_25
+  - first:
+      213: 5661836637660943172
+    second: TenGame_26
+  - first:
+      213: 2499748457345102159
+    second: TenGame_27
+  - first:
+      213: -3206000329991398565
+    second: TenGame_28
+  - first:
+      213: 7029137142073275201
+    second: TenGame_29
+  - first:
+      213: -777610520852064955
+    second: TenGame_30
+  - first:
+      213: 5242764298569810306
+    second: TenGame_31
+  - first:
+      213: -1078687558620429441
+    second: TenGame_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TenGame_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1344
+        height: 755
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76c0ddf6fbe57d20800000000000000
+      internalID: 3275783750034703994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_1
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 636
+        width: 101
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4468eb51c52edc730800000000000000
+      internalID: 4021118927441397316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_2
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 628
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97ac96a7d14add80800000000000000
+      internalID: -8225189374969731172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_3
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 627
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38cb726b7b167af0800000000000000
+      internalID: -399101300228503494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_4
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 627
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5b73d66f3e647c0800000000000000
+      internalID: -4087328964258318858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_5
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 624
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05d2895543e98130800000000000000
+      internalID: 3569634066661823755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_6
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 628
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a2fb03915fd07b0800000000000000
+      internalID: -5256275701530678654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_7
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 632
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 055af195e837415b0800000000000000
+      internalID: -5398562998092585648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_8
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 622
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454544bd23e141eb0800000000000000
+      internalID: -4750138503193144236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_9
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 627
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16d81ea1044e1180800000000000000
+      internalID: -9142795419509008867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_10
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 622
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8cf0fa846c07b40800000000000000
+      internalID: 5436062765713180855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_11
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 624
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ff557f76407e840800000000000000
+      internalID: 5253172334928723739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_12
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 617
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b8dae78eda57210800000000000000
+      internalID: 1330160479027170059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_13
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 628
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e117919c975708890800000000000000
+      internalID: -7457831817000160994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_14
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 624
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a83cdb121e4ff90800000000000000
+      internalID: -6920659192327730665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_15
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 619
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd9c1cf2e73cd0a0800000000000000
+      internalID: -6855543084732867130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_16
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 627
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1bcc4030da9e460800000000000000
+      internalID: 7271533301843407318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_17
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 620
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76013a6a06971fbf0800000000000000
+      internalID: -292319044782845849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_18
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 94
+        width: 51
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2708496b887345bc0800000000000000
+      internalID: -3795347525648220046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_19
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 67
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c74f7681d76b13c0800000000000000
+      internalID: -4387799262340102207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_20
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 66
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbbade887f40c310800000000000000
+      internalID: 1423224861460446163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_21
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 63
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca920d071a33eb6b0800000000000000
+      internalID: -5278724944756201044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_22
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 48
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f148897d175dcfd0800000000000000
+      internalID: -2320102448921296395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_23
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 50
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5799b5d11ba0820800000000000000
+      internalID: 2885313250933175751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_24
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 31
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ab9ff7fac410cc0800000000000000
+      internalID: -3746629098345481589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_25
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 38
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81641d3d063854dd0800000000000000
+      internalID: -2502449566040635880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_26
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 32
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443921c9c62e29e40800000000000000
+      internalID: 5661836637660943172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_27
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f41b2eb4af3e0b220800000000000000
+      internalID: 2499748457345102159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_28
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 28
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5bd31d9faff183d0800000000000000
+      internalID: -3206000329991398565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_29
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 5
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14338ce1df28c8160800000000000000
+      internalID: 7029137142073275201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_30
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 17
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 545910be95f5535f0800000000000000
+      internalID: -777610520852064955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_31
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 5
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2818a592a5a02c840800000000000000
+      internalID: 5242764298569810306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TenGame_32
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 3
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73cbcc616bb701f0800000000000000
+      internalID: -1078687558620429441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TenGame_0: 3275783750034703994
+      TenGame_1: 4021118927441397316
+      TenGame_10: 5436062765713180855
+      TenGame_11: 5253172334928723739
+      TenGame_12: 1330160479027170059
+      TenGame_13: -7457831817000160994
+      TenGame_14: -6920659192327730665
+      TenGame_15: -6855543084732867130
+      TenGame_16: 7271533301843407318
+      TenGame_17: -292319044782845849
+      TenGame_18: -3795347525648220046
+      TenGame_19: -4387799262340102207
+      TenGame_2: -8225189374969731172
+      TenGame_20: 1423224861460446163
+      TenGame_21: -5278724944756201044
+      TenGame_22: -2320102448921296395
+      TenGame_23: 2885313250933175751
+      TenGame_24: -3746629098345481589
+      TenGame_25: -2502449566040635880
+      TenGame_26: 5661836637660943172
+      TenGame_27: 2499748457345102159
+      TenGame_28: -3206000329991398565
+      TenGame_29: 7029137142073275201
+      TenGame_3: -399101300228503494
+      TenGame_30: -777610520852064955
+      TenGame_31: 5242764298569810306
+      TenGame_32: -1078687558620429441
+      TenGame_4: -4087328964258318858
+      TenGame_5: 3569634066661823755
+      TenGame_6: -5256275701530678654
+      TenGame_7: -5398562998092585648
+      TenGame_8: -4750138503193144236
+      TenGame_9: -9142795419509008867
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

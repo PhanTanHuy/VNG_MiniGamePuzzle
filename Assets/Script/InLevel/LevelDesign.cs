@@ -35,7 +35,7 @@ public class LevelDesign : MonoBehaviour
         ParkingPlanet = parkingParent != null ? parkingParent.GetComponent<ParkingPlanet>() : null;
 
         if (ParkingPlanet == null)
-            Debug.LogError("LevelDesign: Không tìm thấy ParkingPlanet trên Parking Parent!");
+            Debug.LogWarning("LevelDesign: Không tìm thấy ParkingPlanet trên Parking Parent!");
 
         InitializeMeteorSprites();
     }

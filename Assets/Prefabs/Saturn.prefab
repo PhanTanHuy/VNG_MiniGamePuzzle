@@ -32,10 +32,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5007020881211813478}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 72.11055, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8504533493973190066
 CanvasRenderer:
@@ -226,6 +226,7 @@ MonoBehaviour:
   imageSpritePlanet: {fileID: 0}
   rotationSpeed: 50
   block: {fileID: 5174542415506591564}
+  rectTransform: {fileID: 0}
 --- !u!1001 &2856736737417694060
 PrefabInstance:
   m_ObjectHideFlags: 0

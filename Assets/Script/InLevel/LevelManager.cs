@@ -100,7 +100,7 @@ public class LevelManager : MonoBehaviour
 
         if (leftPlanets == null || rightPlanets == null || parkingPlanet == null)
         {
-            Debug.LogError("LevelDesign is missing board or ParkingPlanet references!");
+            Debug.LogWarning("LevelDesign is missing board or ParkingPlanet references!");
             yield break;
         }
 
@@ -532,7 +532,7 @@ public class LevelManager : MonoBehaviour
 
         if (isParkingFull)
         {
-            ShowResultPanel(gameOverPanel, 1f);
+            ShowResultPanel(gameOverPanel, 2.5f);
             Debug.Log("GAME OVER!");
         }
     }

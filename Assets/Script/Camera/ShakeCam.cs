@@ -49,7 +49,6 @@ public class ShakeCam : MonoBehaviour
     {
         Shake(defaultDuration, defaultMagnitude);
     }
-
     /// <summary>
     /// Gọi để bắt đầu rung với thời gian và biên độ cụ thể.
     /// </summary>
