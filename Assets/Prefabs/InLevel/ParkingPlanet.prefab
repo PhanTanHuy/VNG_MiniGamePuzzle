@@ -242,6 +242,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea161f1f1b13d1c47ad01c727ccac06f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParkingPlanet
+  initialScaleDuration: 0.5
+  initialRotationSpeed: 1440
+  initialRotationDuration: 1.5
+  initialRadiusDuration: 1.5
   radius: 75.6
   startAngle: 90
   clockwise: 1
@@ -251,6 +255,14 @@ MonoBehaviour:
   angularDamping: 2
   stopThreshold: 0.1
   minTorque: 0.01
+  formationDuration: 0.35
+  orbitDuration: 0.65
+  orbitRadius: 80
+  startOrbitSpeed: 180
+  maxOrbitSpeed: 1080
+  mergeBounceScale: 1.15
+  mergeBounceDuration: 0.15
+  mergeShrinkDuration: 0.2
 --- !u!1 &1249625965306472431
 GameObject:
   m_ObjectHideFlags: 0

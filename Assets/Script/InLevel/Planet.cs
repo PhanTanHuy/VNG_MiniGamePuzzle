@@ -20,7 +20,7 @@ public class Planet : MonoBehaviour
     public bool IsBlocked { get; private set; }
     public bool IsSecretPlanet { get; set; }
 
-    private RectTransform rectTransform;
+    [HideInInspector] public RectTransform rectTransform;
     private bool isMoving;
 
     private void Awake()

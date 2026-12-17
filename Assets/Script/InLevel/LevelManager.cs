@@ -1,4 +1,5 @@
 ﻿
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,9 +7,6 @@ using UnityEngine.UI;
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
-
-    [Header("Level Design")]
-    [SerializeField] private LevelDesign levelDesignPrefab;
 
     [HideInInspector] public LevelDesign currentLevelDesign;
 
@@ -18,8 +16,16 @@ public class LevelManager : MonoBehaviour
     [Header("Generation Settings")]
     [SerializeField] private int columns = 4;
 
+
+    [Header("Level UI")]
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject levelCompletePanel;
+    [SerializeField] private GameObject allLevelsCompletePanel;
     [SerializeField] private GameObject levelDesignP;
+
+    private Coroutine resultPanelCoroutine;
+
+    private bool isLoadingLevel;
 
     private class BoardCell
     {
@@ -49,14 +55,10 @@ public class LevelManager : MonoBehaviour
 
     private BoardCell[] leftGrid;
     private BoardCell[] rightGrid;
-
     private int leftRows;
     private int rightRows;
 
-
-    private readonly Dictionary<Planet, BoardCell> planetCells =
-        new Dictionary<Planet, BoardCell>();
-
+    private readonly Dictionary<Planet, BoardCell> planetCells = new Dictionary<Planet, BoardCell>();
 
     // =====================================================
     // INITIALIZATION
@@ -71,22 +73,27 @@ public class LevelManager : MonoBehaviour
         }
 
         Instance = this;
-        InitializeLevel();
-
     }
 
-
-    private void InitializeLevel()
+    private void Start()
     {
-        if (levelDesignPrefab == null)
+        StartCoroutine(InitializeLevel());
+    }
+
+    private IEnumerator InitializeLevel()
+    {
+        if (GameManager.Instance == null)
         {
-            Debug.LogError("LevelManager: LevelDesign Prefab is missing!");
-            return;
+            Debug.LogError("LevelManager: Không tìm thấy GameManager!");
+            yield break;
         }
 
-        // Instantiate LevelDesign prefab
-        currentLevelDesign = Instantiate(levelDesignPrefab, levelDesignP.transform);
-        // Lấy các Transform từ LevelDesign
+        LevelDesign levelPrefab = GameManager.Instance.GetCurrentLevel();
+
+        if (levelPrefab == null) yield break;
+
+        currentLevelDesign = Instantiate(levelPrefab, levelDesignP.transform);
+
         Transform leftPlanets = currentLevelDesign.LeftPlanets;
         Transform rightPlanets = currentLevelDesign.RightPlanets;
         ParkingPlanet parkingPlanet = currentLevelDesign.ParkingPlanet;
@@ -94,28 +101,43 @@ public class LevelManager : MonoBehaviour
         if (leftPlanets == null || rightPlanets == null || parkingPlanet == null)
         {
             Debug.LogError("LevelDesign is missing board or ParkingPlanet references!");
-            return;
+            yield break;
         }
 
-        GenerateRandomLevel(leftPlanets, rightPlanets);
+        if (LevelVisualEffect.Instance != null)
+            LevelVisualEffect.Instance.SetParkingPlanet(parkingPlanet);
+
+        yield return StartCoroutine(GenerateRandomLevel(leftPlanets, rightPlanets));
     }
 
     // =====================================================
     // GENERATE LEVEL
     // =====================================================
 
-    private void GenerateRandomLevel(Transform leftPlanets, Transform rightPlanets)
+    private IEnumerator GenerateRandomLevel(Transform leftPlanets, Transform rightPlanets)
     {
         if (planetPrefabs == null || planetPrefabs.Length == 0)
         {
-            Debug.LogError("Missing Planet Prefabs or Rock Prefab!");
-            return;
+            Debug.LogError("Missing Planet Prefabs!");
+            yield break;
         }
 
         if (currentLevelDesign.ParkingPlanet.SlotCount < 3)
         {
             Debug.LogError("Parking must have at least 3 slots!");
-            return;
+            yield break;
+        }
+
+        // Lưu scale gốc và đưa các ô ngoài cùng về scale 0.
+        if (LevelVisualEffect.Instance != null)
+        {
+            LevelVisualEffect.Instance.BeginSpawnPreparation();
+            PrepareBoardSpawnScale(leftPlanets);
+            PrepareBoardSpawnScale(rightPlanets);
+        }
+        else
+        {
+            Debug.LogError("LevelManager: Không tìm thấy LevelVisualEffect!");
         }
 
         currentLevelDesign.ParkingPlanet.ResetParking();
@@ -131,18 +153,14 @@ public class LevelManager : MonoBehaviour
         if (availableCells.Count == 0 || availableCells.Count % 3 != 0)
         {
             Debug.LogError("Planet slot count must be greater than 0 and divisible by 3!");
-            return;
+            yield break;
         }
 
         foreach (BoardCell cell in availableCells)
-        {
             cell.planned = true;
-        }
 
         int groupCount = availableCells.Count / 3;
-
         List<int> solutionIDs = BuildSolutionPlanetIDs(groupCount);
-
         List<PlanetPlacement> placements = new List<PlanetPlacement>();
 
         for (int i = 0; i < availableCells.Count; i++)
@@ -152,41 +170,109 @@ public class LevelManager : MonoBehaviour
             foreach (BoardCell cell in availableCells)
             {
                 if (cell.planned && HasOpenDirection(cell))
-                {
                     selectableCells.Add(cell);
-                    Debug.Log(cell.side + " Cell (" + cell.x + ", " + cell.y + ")");
-                }
-                else
-                {
-                    Debug.Log(cell.side + " Cell (" + cell.x + ", " + cell.y + ") is blocked or not planned.");
-                }
             }
 
             if (selectableCells.Count == 0)
             {
                 Debug.LogError("Cannot generate solution! Some planet slots are permanently blocked by rocks.");
-                return;
+                yield break;
             }
 
             int randomIndex = Random.Range(0, selectableCells.Count);
             BoardCell selectedCell = selectableCells[randomIndex];
 
-            int planetID = solutionIDs[i];
-
             placements.Add(new PlanetPlacement
             {
                 cell = selectedCell,
-                planetID = planetID
+                planetID = solutionIDs[i]
             });
 
             selectedCell.planned = false;
         }
 
-        SpawnPlanets(placements);
+        // Random bên bắt đầu.
+        bool leftFirst = Random.value < 0.5f;
 
+        BoardCell[] firstGrid = leftFirst ? leftGrid : rightGrid;
+        BoardCell[] secondGrid = leftFirst ? rightGrid : leftGrid;
+
+        // Spawn toàn bộ hành tinh.
+        SpawnPlanetsImmediate(placements);
         RefreshAllPlanetStates();
 
+        // Thu thập đúng GameObject con trực tiếp của LeftPlanets / RightPlanets.
+        List<Transform> animationTargets = new List<Transform>();
+
+        CollectBoardAnimationTargets(firstGrid, animationTargets);
+        CollectBoardAnimationTargets(secondGrid, animationTargets);
+
+        // Chạy domino cho toàn bộ các ô trong tổng thời gian 3 giây.
+        if (LevelVisualEffect.Instance != null)
+        {
+            yield return StartCoroutine(LevelVisualEffect.Instance.PlayDominoSpawnAnimations(animationTargets));
+        }
+
+
         Debug.Log("Level generated successfully! Total planets: " + placements.Count);
+    }
+
+    // =====================================================
+    // BOARD SPAWN SCALE
+    // =====================================================
+
+    private void PrepareBoardSpawnScale(Transform parent)
+    {
+        if (parent == null) return;
+
+        foreach (Transform cell in parent)
+        {
+            // Chỉ đưa GameObject con trực tiếp về scale 0.
+            // LevelVisualEffect đã lưu scale gốc trước khi thay đổi.
+            LevelVisualEffect.Instance.SetSpawnScaleZero(cell);
+        }
+    }
+
+    private void CollectBoardAnimationTargets(BoardCell[] grid, List<Transform> targets)
+    {
+        foreach (BoardCell cell in grid)
+        {
+            if (cell == null || cell.transform == null) continue;
+
+            // Chỉ animate ô ngoài cùng, không animate các đối tượng con.
+            targets.Add(cell.transform);
+        }
+    }
+
+    // =====================================================
+    // SPAWN PLANETS
+    // =====================================================
+
+    private void SpawnPlanetsImmediate(List<PlanetPlacement> placements)
+    {
+        foreach (PlanetPlacement placement in placements)
+        {
+            GameObject obj = SpawnPrefab(planetPrefabs[placement.planetID], placement.cell.transform);
+            Planet planet = obj.GetComponent<Planet>();
+
+            if (planet == null)
+            {
+                Debug.LogError("Planet prefab is missing Planet component!");
+                Destroy(obj);
+                continue;
+            }
+
+            planet.Initialize(placement.planetID, placement.cell.secretPlanet != null);
+
+            placement.cell.planet = planet;
+            placement.cell.planned = false;
+
+            planetCells.Add(planet, placement.cell);
+
+            // SecretPlanet vẫn quản lý việc ẩn hành tinh phía sau.
+            if (placement.cell.secretPlanet != null)
+                placement.cell.secretPlanet.SetHiddenPlanet(obj);
+        }
     }
 
     // =====================================================
@@ -198,7 +284,6 @@ public class LevelManager : MonoBehaviour
         List<int> solutionIDs = new List<int>();
 
         int maxGroupsPerBatch = Mathf.Min(planetPrefabs.Length, currentLevelDesign.ParkingPlanet.SlotCount / 2);
-
         int remainingGroups = groupCount;
 
         while (remainingGroups > 0)
@@ -206,22 +291,17 @@ public class LevelManager : MonoBehaviour
             List<int> availableIDs = new List<int>();
 
             for (int i = 0; i < planetPrefabs.Length; i++)
-            {
                 availableIDs.Add(i);
-            }
 
             Shuffle(availableIDs);
 
             int batchSize = Mathf.Min(maxGroupsPerBatch, remainingGroups);
-
             List<int> batchIDs = availableIDs.GetRange(0, batchSize);
 
             for (int round = 0; round < 3; round++)
             {
                 foreach (int id in batchIDs)
-                {
                     solutionIDs.Add(id);
-                }
             }
 
             remainingGroups -= batchSize;
@@ -235,7 +315,6 @@ public class LevelManager : MonoBehaviour
         for (int i = list.Count - 1; i > 0; i--)
         {
             int randomIndex = Random.Range(0, i + 1);
-
             T temp = list[i];
             list[i] = list[randomIndex];
             list[randomIndex] = temp;
@@ -251,9 +330,7 @@ public class LevelManager : MonoBehaviour
         int count = parent.childCount;
 
         if (count % columns != 0)
-        {
             Debug.LogError(parent.name + " child count must be divisible by columns!");
-        }
 
         rows = count / columns;
 
@@ -263,7 +340,6 @@ public class LevelManager : MonoBehaviour
         {
             Transform cellTransform = parent.GetChild(i);
             Image image = cellTransform.GetComponent<Image>();
-
 
             BoardCell cell = new BoardCell
             {
@@ -289,9 +365,7 @@ public class LevelManager : MonoBehaviour
         foreach (BoardCell cell in grid)
         {
             if (!cell.isRock)
-            {
                 result.Add(cell);
-            }
         }
     }
 
@@ -303,7 +377,6 @@ public class LevelManager : MonoBehaviour
     {
         int x = cell.x + dx;
         int y = cell.y + dy;
-
         int rows = cell.side == PlanetSide.Left ? leftRows : rightRows;
 
         return x >= 0 && x < columns && y >= 0 && y < rows;
@@ -312,13 +385,10 @@ public class LevelManager : MonoBehaviour
     private BoardCell GetNeighborCell(BoardCell cell, int dx, int dy)
     {
         if (!IsDirectionInsideBoard(cell, dx, dy))
-        {
             return null;
-        }
 
         BoardCell[] grid = cell.side == PlanetSide.Left ? leftGrid : rightGrid;
         int rows = cell.side == PlanetSide.Left ? leftRows : rightRows;
-
         int x = cell.x + dx;
         int y = cell.y + dy;
 
@@ -341,24 +411,19 @@ public class LevelManager : MonoBehaviour
     private bool IsDirectionClear(BoardCell cell, int dx, int dy)
     {
         BoardCell neighbor = GetNeighborCell(cell, dx, dy);
-
         return neighbor != null && !neighbor.Occupied;
     }
 
     private void RefreshPlanetState(BoardCell cell)
     {
         if (cell != null && cell.planet != null)
-        {
             cell.planet.SetBlocked(!HasOpenDirection(cell));
-        }
     }
 
     private void RefreshAllPlanetStates()
     {
         foreach (KeyValuePair<Planet, BoardCell> entry in planetCells)
-        {
             entry.Key.SetBlocked(!HasOpenDirection(entry.Value));
-        }
     }
 
     // =====================================================
@@ -374,41 +439,12 @@ public class LevelManager : MonoBehaviour
     }
 
     // =====================================================
-    // SPAWN PLANETS
+    // SPAWN PREFAB
     // =====================================================
-
-
-    private void SpawnPlanets(List<PlanetPlacement> placements)
-    {
-        foreach (PlanetPlacement placement in placements)
-        {
-            GameObject obj = SpawnPrefab(planetPrefabs[placement.planetID], placement.cell.transform);
-            Planet planet = obj.GetComponent<Planet>();
-
-            if (planet == null)
-            {
-                Debug.LogError("Planet prefab is missing Planet component!");
-                continue;
-            }
-
-            planet.Initialize(placement.planetID, placement.cell.secretPlanet != null);
-
-            placement.cell.planet = planet;
-            placement.cell.planned = false;
-
-            planetCells.Add(planet, placement.cell);
-
-            // Nếu ô có SecretPlanet, ẩn hành tinh thật phía sau.
-            if (placement.cell.secretPlanet != null)
-                placement.cell.secretPlanet.SetHiddenPlanet(obj);
-        }
-    }
-
 
     private GameObject SpawnPrefab(GameObject prefab, Transform parent)
     {
         GameObject obj = Instantiate(prefab, parent);
-
         RectTransform rect = obj.GetComponent<RectTransform>();
 
         if (rect != null)
@@ -459,9 +495,11 @@ public class LevelManager : MonoBehaviour
         BreakAdjacentSecretPlanets(cell);
         UpdateBlockersAfterRemoval(cell);
 
+        if (planetCells.Count == 0)
+            ShowLevelComplete();
+
         return true;
     }
-
 
     private void BreakAdjacentSecretPlanets(BoardCell cell)
     {
@@ -494,17 +532,14 @@ public class LevelManager : MonoBehaviour
 
         if (isParkingFull)
         {
-            if (gameOverPanel != null) gameOverPanel.SetActive(true);
-
+            ShowResultPanel(gameOverPanel, 1f);
             Debug.Log("GAME OVER!");
         }
     }
 
-
     // =====================================================
     // CLEAR BOARD CONTENTS
     // =====================================================
-
 
     private void ClearBoardContents()
     {
@@ -516,7 +551,6 @@ public class LevelManager : MonoBehaviour
         currentLevelDesign.ParkingPlanet.ClearParking();
     }
 
-
     private void ClearCellChildren(Transform parent)
     {
         for (int i = parent.childCount - 1; i >= 0; i--)
@@ -526,7 +560,6 @@ public class LevelManager : MonoBehaviour
             for (int j = cell.childCount - 1; j >= 0; j--)
             {
                 Transform child = cell.GetChild(j);
-
                 SecretPlanet secret = child.GetComponentInChildren<SecretPlanet>(true);
 
                 if (secret != null)
@@ -537,22 +570,21 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-
-    private void ClearChildren(Transform parent)
-    {
-        for (int i = parent.childCount - 1; i >= 0; i--)
-        {
-            Destroy(parent.GetChild(i).gameObject);
-        }
-    }
-
-
     public void ReplayLevel()
     {
         if (currentLevelDesign == null) return;
 
-        ResetAllSecretPlanets();
+        StartCoroutine(ReplayLevelCoroutine());
+    }
 
+    private IEnumerator ReplayLevelCoroutine()
+    {
+        if (resultPanelCoroutine != null)
+        {
+            StopCoroutine(resultPanelCoroutine);
+            resultPanelCoroutine = null;
+        }
+        ResetAllSecretPlanets();
         ClearBoardContents();
 
         planetCells.Clear();
@@ -565,11 +597,16 @@ public class LevelManager : MonoBehaviour
         if (gameOverPanel != null)
             gameOverPanel.SetActive(false);
 
-        GenerateRandomLevel(currentLevelDesign.LeftPlanets, currentLevelDesign.RightPlanets);
+        if (levelCompletePanel != null)
+            levelCompletePanel.SetActive(false);
+
+        if (allLevelsCompletePanel != null)
+            allLevelsCompletePanel.SetActive(false);
+
+        yield return StartCoroutine(GenerateRandomLevel(currentLevelDesign.LeftPlanets, currentLevelDesign.RightPlanets));
 
         Debug.Log("Replay level successfully!");
     }
-
 
     private void ResetAllSecretPlanets()
     {
@@ -582,7 +619,6 @@ public class LevelManager : MonoBehaviour
         for (int i = 0; i < parent.childCount; i++)
         {
             Transform cell = parent.GetChild(i);
-
             SecretPlanet secret = cell.GetComponentInChildren<SecretPlanet>(true);
 
             if (secret != null)
@@ -590,5 +626,136 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    // =====================================================
+    // LEVEL PROGRESSION
+    // =====================================================
+    private void ShowResultPanel(GameObject panel, float t)
+    {
+        if (panel == null) return;
 
+        if (resultPanelCoroutine != null)
+            StopCoroutine(resultPanelCoroutine);
+
+        resultPanelCoroutine = StartCoroutine(ShowResultPanelCoroutine(panel, t));
+    }
+
+    private IEnumerator ShowResultPanelCoroutine(GameObject panel, float t)
+    {
+        yield return new WaitForSecondsRealtime(t);
+
+        if (panel == null) yield break;
+
+        panel.SetActive(true);
+
+        if (LevelVisualEffect.Instance != null)
+        {
+            yield return StartCoroutine(LevelVisualEffect.Instance.PlayResultPanelAnimation(panel.transform));
+        }
+        else
+        {
+            yield return StartCoroutine(PlayFallbackPanelAnimation(panel.transform));
+        }
+
+        resultPanelCoroutine = null;
+    }
+
+    private IEnumerator PlayFallbackPanelAnimation(Transform target)
+    {
+        if (target == null) yield break;
+
+        Vector3 originalScale = target.localScale;
+        target.localScale = Vector3.zero;
+
+        float elapsed = 0f;
+
+        while (elapsed < 0.35f)
+        {
+            if (target == null) yield break;
+
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / 0.35f);
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+
+            target.localScale = Vector3.LerpUnclamped(Vector3.zero, originalScale, smoothT);
+
+            yield return null;
+        }
+
+        if (target != null)
+            target.localScale = originalScale;
+    }
+    public void ShowLevelComplete()
+    {
+        if (GameManager.Instance == null) return;
+
+        if (GameManager.Instance.HasNextLevel)
+            ShowResultPanel(levelCompletePanel, 2.5f);
+        else
+            ShowResultPanel(allLevelsCompletePanel, 2.5f);
+    }
+
+    public void LoadNextLevel()
+    {
+        if (isLoadingLevel) return;
+        if (GameManager.Instance == null) return;
+        if (!GameManager.Instance.HasNextLevel)
+        {
+            if (allLevelsCompletePanel != null)
+                allLevelsCompletePanel.SetActive(true);
+
+            return;
+        }
+
+        StartCoroutine(LoadNextLevelCoroutine());
+    }
+
+    private IEnumerator LoadNextLevelCoroutine()
+    {
+        isLoadingLevel = true;
+
+        if (levelCompletePanel != null)
+            levelCompletePanel.SetActive(false);
+
+        yield return null;
+
+        if (!GameManager.Instance.GoToNextLevel())
+        {
+            isLoadingLevel = false;
+            yield break;
+        }
+
+        if (currentLevelDesign != null)
+        {
+            Destroy(currentLevelDesign.gameObject);
+            currentLevelDesign = null;
+        }
+
+        planetCells.Clear();
+
+        leftGrid = null;
+        rightGrid = null;
+        leftRows = 0;
+        rightRows = 0;
+
+        yield return null;
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+
+        if (allLevelsCompletePanel != null)
+            allLevelsCompletePanel.SetActive(false);
+
+        yield return StartCoroutine(InitializeLevel());
+
+        yield return null;
+
+        isLoadingLevel = false;
+
+        Debug.Log("Loaded Level: " + GameManager.Instance.CurrentLevelIndex);
+    }
+    public void LoadMainMenu()
+    {
+        if (GameManager.Instance == null) return;
+        GameManager.Instance.LoadScene("StartScene");
+    }
 }

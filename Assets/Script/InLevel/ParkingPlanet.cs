@@ -2,9 +2,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.UI;
 public class ParkingPlanet : MonoBehaviour
 {
+    [Header("Initial Parking Animation")]
+    [SerializeField] private float initialScaleDuration = 0.5f;
+    [SerializeField] private float initialRotationSpeed = 1440f;
+    [SerializeField] private float initialRotationDuration = 1.5f;
+    [SerializeField] private float initialRadiusDuration = 1.5f;
+
+    private Coroutine initialAnimationCoroutine;
+    private Vector2[] targetPositions;
     [Header("Circle Settings")]
     [SerializeField] private float radius = 200f;
     [SerializeField] private float startAngle = 90f;
@@ -29,6 +37,14 @@ public class ParkingPlanet : MonoBehaviour
     [SerializeField] private float mergeBounceScale = 1.15f;
     [SerializeField] private float mergeBounceDuration = 0.15f;
     [SerializeField] private float mergeShrinkDuration = 0.2f;
+
+    [Header("Last Parking Warning")]
+    [SerializeField] private Color warningColor = Color.red;
+    [SerializeField] private float blinkSpeed = 3f;
+
+    private Image[] parkingSlotImages;
+    private Color[] originalSlotColors;
+    private Coroutine warningCoroutine;
 
     private RectTransform rectTransform;
     private RectTransform[] parkingSlots;
@@ -60,8 +76,172 @@ public class ParkingPlanet : MonoBehaviour
     {
         rectTransform = GetComponent<RectTransform>();
         InitializeParking();
+        CacheTargetPositions();
+    }
+    private void Start()
+    {
+        PlayInitialAnimation();
+    }
+    private IEnumerator BlinkLastParkingSlots()
+    {
+        while (true)
+        {
+            float t = Mathf.PingPong(Time.time * blinkSpeed, 1f);
+            Color blinkColor = Color.Lerp(Color.white, warningColor, t);
+
+            for (int i = 0; i < parkingSlots.Length; i++)
+            {
+                if (parkingOccupied[i] || parkingSlotImages[i] == null)
+                    continue;
+
+                parkingSlotImages[i].color = Color.Lerp(originalSlotColors[i], blinkColor, t);
+            }
+
+            yield return null;
+        }
     }
 
+    private void StopParkingWarning()
+    {
+        if (warningCoroutine != null)
+        {
+            StopCoroutine(warningCoroutine);
+            warningCoroutine = null;
+        }
+
+        if (parkingSlotImages == null) return;
+
+        for (int i = 0; i < parkingSlotImages.Length; i++)
+        {
+            if (parkingSlotImages[i] != null)
+                parkingSlotImages[i].color = originalSlotColors[i];
+        }
+    }
+    private void UpdateParkingWarning()
+    {
+        int availableCount = 0;
+
+        foreach (bool occupied in parkingOccupied)
+        {
+            if (!occupied)
+                availableCount++;
+        }
+
+        if (availableCount <= 2 && availableCount > 0)
+        {
+            if (warningCoroutine == null)
+                warningCoroutine = StartCoroutine(BlinkLastParkingSlots());
+        }
+        else
+        {
+            StopParkingWarning();
+        }
+    }
+    private void CacheParkingSlotImages()
+    {
+        parkingSlotImages = new Image[parkingSlots.Length];
+        originalSlotColors = new Color[parkingSlots.Length];
+
+        for (int i = 0; i < parkingSlots.Length; i++)
+        {
+            parkingSlotImages[i] = parkingSlots[i].GetComponentInChildren<Image>(true);
+
+            if (parkingSlotImages[i] != null)
+                originalSlotColors[i] = parkingSlotImages[i].color;
+        }
+    }
+    public void PlayInitialAnimation()
+    {
+        if (initialAnimationCoroutine != null)
+            StopCoroutine(initialAnimationCoroutine);
+
+        initialAnimationCoroutine = StartCoroutine(InitialParkingAnimation());
+    }
+
+    private IEnumerator InitialParkingAnimation()
+    {
+        if (parkingSlots == null || parkingSlots.Length == 0)
+            yield break;
+
+        int count = parkingSlots.Length;
+
+        // 1. Đưa tất cả ô về tâm và scale từ 0 lên 1
+        for (int i = 0; i < count; i++)
+        {
+            parkingSlots[i].anchoredPosition = Vector2.zero;
+            parkingSlots[i].localScale = Vector3.zero;
+        }
+
+        float elapsed = 0f;
+
+        while (elapsed < initialScaleDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(elapsed / initialScaleDuration);
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+
+            for (int i = 0; i < count; i++)
+                parkingSlots[i].localScale = Vector3.one * smoothT;
+
+            yield return null;
+        }
+
+        for (int i = 0; i < count; i++)
+            parkingSlots[i].localScale = Vector3.one;
+
+        // 2. Xoay nhanh và từ từ giảm tốc, đồng thời mở rộng bán kính
+        float[] angles = new float[count];
+
+        for (int i = 0; i < count; i++)
+            angles[i] = Mathf.Atan2(targetPositions[i].y, targetPositions[i].x) * Mathf.Rad2Deg;
+
+        elapsed = 0f;
+        float currentRotationAngle = 0f;
+
+        float totalDuration = Mathf.Max(initialRotationDuration, initialRadiusDuration);
+
+        while (elapsed < totalDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float rotationT = Mathf.Clamp01(elapsed / initialRotationDuration);
+            float radiusT = Mathf.Clamp01(elapsed / initialRadiusDuration);
+
+            float rotationSmoothT = Mathf.SmoothStep(0f, 1f, rotationT);
+            float radiusSmoothT = Mathf.SmoothStep(0f, 1f, radiusT);
+
+            float currentSpeed = Mathf.Lerp(initialRotationSpeed, 0f, rotationSmoothT);
+            currentRotationAngle += currentSpeed * Time.deltaTime;
+
+            float currentRadius = Mathf.Lerp(0f, radius, radiusSmoothT);
+
+            for (int i = 0; i < count; i++)
+            {
+                float angle = (angles[i] + currentRotationAngle) * Mathf.Deg2Rad;
+
+                parkingSlots[i].anchoredPosition = new Vector2(
+                    Mathf.Cos(angle) * currentRadius,
+                    Mathf.Sin(angle) * currentRadius
+                );
+            }
+
+            yield return null;
+        }
+
+        //// 3. Đưa các ô về đúng vị trí cuối cùng
+        //for (int i = 0; i < count; i++)
+        //    parkingSlots[i].anchoredPosition = targetPositions[i];
+
+        initialAnimationCoroutine = null;
+    }
+    private void CacheTargetPositions()
+    {
+        targetPositions = new Vector2[parkingSlots.Length];
+
+        for (int i = 0; i < parkingSlots.Length; i++)
+            targetPositions[i] = parkingSlots[i].anchoredPosition;
+    }
     public void InitializeParking()
     {
         if (rectTransform == null) rectTransform = GetComponent<RectTransform>();
@@ -73,6 +253,8 @@ public class ParkingPlanet : MonoBehaviour
 
         for (int i = 0; i < childCount; i++)
             parkingSlots[i] = rectTransform.GetChild(i) as RectTransform;
+
+        CacheParkingSlotImages();
     }
 
     public bool TryGetAvailableSlot(out RectTransform target)
@@ -87,6 +269,9 @@ public class ParkingPlanet : MonoBehaviour
 
             parkingOccupied[i] = true;
             target = parkingSlots[i];
+
+            UpdateParkingWarning();
+
             return true;
         }
 
@@ -99,6 +284,7 @@ public class ParkingPlanet : MonoBehaviour
         if (planet == null) return IsFull;
 
         parkedPlanets.Add(planet);
+        LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.Parked, planet.rectTransform.position);
 
         List<Planet> matched = new List<Planet>();
 
@@ -133,6 +319,8 @@ public class ParkingPlanet : MonoBehaviour
             if (planet.transform.parent != parkingSlots[i]) continue;
 
             parkingOccupied[i] = false;
+            UpdateParkingWarning();
+
             return;
         }
     }
@@ -248,6 +436,8 @@ public class ParkingPlanet : MonoBehaviour
         // 8. Thu nhỏ về 0
         yield return ScaleMergeAnimation(transforms, originalScales, mergeBounceScale, 0f, mergeShrinkDuration);
 
+        LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.Matched, rectTransform.position);
+
         // 9. Xóa 3 hành tinh
         foreach (RectTransform planetTransform in transforms)
         {
@@ -291,7 +481,11 @@ public class ParkingPlanet : MonoBehaviour
     public void ClearParking()
     {
         if (parkingSlots == null) InitializeParking();
-
+        if (initialAnimationCoroutine != null)
+        {
+            StopCoroutine(initialAnimationCoroutine);
+            initialAnimationCoroutine = null;
+        }
         StopAllCoroutines();
         rotationCoroutine = null;
         angularVelocity = 0f;
@@ -336,6 +530,8 @@ public class ParkingPlanet : MonoBehaviour
 
         for (int i = 0; i < parkingOccupied.Length; i++)
             parkingOccupied[i] = false;
+
+        UpdateParkingWarning();
     }
 
     // =====================================================
