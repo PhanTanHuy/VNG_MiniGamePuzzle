@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SecretPlanet : MonoBehaviour
 {
-    private GameObject hiddenPlanet;
+    private Planet hiddenPlanet;
     private Coroutine breakCoroutine;
 
     [Header("Animation Settings")]
@@ -14,14 +14,15 @@ public class SecretPlanet : MonoBehaviour
 
     public bool IsBroken { get; private set; }
 
-    public void SetHiddenPlanet(GameObject planet)
+    public void SetHiddenPlanet(Planet planet)
     {
         hiddenPlanet = planet;
 
         if (hiddenPlanet != null)
         {
-            hiddenPlanet.SetActive(false);
-            hiddenPlanet.transform.localScale = Vector3.zero;
+            planet.imageSpritePlanet.gameObject.SetActive(false);
+            Destroy(hiddenPlanet.block);
+            //hiddenPlanet.transform.localScale = Vector3.zero;
         }
 
         IsBroken = false;
@@ -56,7 +57,7 @@ public class SecretPlanet : MonoBehaviour
         if (hiddenPlanet != null)
         {
             hiddenPlanet.transform.localScale = Vector3.zero;
-            hiddenPlanet.SetActive(true);
+            hiddenPlanet.imageSpritePlanet.gameObject.SetActive(true);
 
             Transform planetTransform = hiddenPlanet.transform;
 
@@ -106,8 +107,7 @@ public class SecretPlanet : MonoBehaviour
 
         if (hiddenPlanet != null)
         {
-            hiddenPlanet.transform.localScale = Vector3.zero;
-            hiddenPlanet.SetActive(false);
+            hiddenPlanet.imageSpritePlanet.gameObject.SetActive(true);
         }
 
         transform.localScale = Vector3.one;

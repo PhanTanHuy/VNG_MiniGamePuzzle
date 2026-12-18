@@ -12,14 +12,13 @@ public class Planet : MonoBehaviour
     [SerializeField] private float moveSpeed = 4000f;
 
     [Header("Planet Rotation")]
-    [SerializeField] private Image imageSpritePlanet;
+    public Image imageSpritePlanet;
     [SerializeField] private float rotationSpeed = 50f;
 
     [Header("Block Visual")]
-    [SerializeField] private GameObject block;
+    public GameObject block;
     public int PlanetID { get; private set; }
     public bool IsBlocked { get; private set; }
-    public bool IsSecretPlanet { get; set; }
 
     [HideInInspector] public RectTransform rectTransform;
     private bool isMoving;
@@ -42,7 +41,6 @@ public class Planet : MonoBehaviour
     {
         PlanetID = id;
         IsBlocked = false;
-        IsSecretPlanet = isSecretPlanet;
         block.SetActive(false);
     }
 
@@ -60,17 +58,14 @@ public class Planet : MonoBehaviour
 
     private void OnBlocked()
     {
+        if (block == null) return;
         Debug.Log(name + " is Blocked!");
         block.GetComponent<Animator>().enabled = false;
     }
 
     private void OnUnblocked()
     {
-        if (IsSecretPlanet)
-        {
-            block.SetActive(false);
-            return;
-        }
+        if (block == null) return;
         Debug.Log(name + " is Unblocked!");
         LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.MatXich, rectTransform.position);
         block.GetComponent<Animator>().enabled = true;

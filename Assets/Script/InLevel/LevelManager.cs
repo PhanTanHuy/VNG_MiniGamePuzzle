@@ -284,7 +284,7 @@ public class LevelManager : MonoBehaviour
             planetCells.Add(planet, placement.cell);
 
             if (placement.cell.secretPlanet != null)
-                placement.cell.secretPlanet.SetHiddenPlanet(obj);
+                placement.cell.secretPlanet.SetHiddenPlanet(planet);
         }
     }
 

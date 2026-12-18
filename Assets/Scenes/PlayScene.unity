@@ -4229,6 +4229,7 @@ MonoBehaviour:
   - {fileID: 9085388830719649310, guid: 8d498660c8191284da20e164c8970656, type: 3}
   - {fileID: 9085388830719649310, guid: 70f97794f6cf5e74598209b3552ce581, type: 3}
   - {fileID: 9085388830719649310, guid: a62e6bb86dde26c41985242e2bc510f5, type: 3}
+  stepPrefab: {fileID: 6212874394523701568, guid: 00d4453f0856c90408bc40e451fd994e, type: 3}
   columns: 4
   gameOverPanel: {fileID: 1791207922}
   levelCompletePanel: {fileID: 1433610997}
@@ -4448,7 +4449,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1720435066}
         m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
-        m_MethodName: ShowPlanetPlan
+        m_MethodName: ShowPlanetStep
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5513,7 +5514,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 23.58}
+  m_AnchoredPosition: {x: 0, y: 23.580017}
   m_SizeDelta: {x: 64, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2102977600
