@@ -875,7 +875,7 @@ GameObject:
   - component: {fileID: 421933476}
   - component: {fileID: 421933477}
   m_Layer: 5
-  m_Name: GameObject
+  m_Name: MainMap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -952,7 +952,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 469497625}
-  m_Father: {fileID: 1720435065}
+  m_Father: {fileID: 900870801}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
@@ -1602,7 +1602,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 847811150}
-  m_Father: {fileID: 1720435065}
+  m_Father: {fileID: 900870801}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
@@ -2068,6 +2068,43 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 847811149}
   m_CullTransparentMesh: 1
+--- !u!1 &900870800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 900870801}
+  m_Layer: 5
+  m_Name: buttonss
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &900870801
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900870800}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 784587228}
+  - {fileID: 450587847}
+  m_Father: {fileID: 1720435065}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &917229415
 GameObject:
   m_ObjectHideFlags: 0
@@ -3293,8 +3330,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 421933476}
-  - {fileID: 784587228}
-  - {fileID: 450587847}
+  - {fileID: 900870801}
   - {fileID: 1791207923}
   - {fileID: 1433610998}
   m_Father: {fileID: 0}
@@ -3333,6 +3369,7 @@ MonoBehaviour:
   levelCompletePanel: {fileID: 1433610997}
   allLevelsCompletePanel: {fileID: 0}
   levelDesignP: {fileID: 410138512}
+  buttons: {fileID: 900870800}
 --- !u!114 &1720435067
 MonoBehaviour:
   m_ObjectHideFlags: 0
