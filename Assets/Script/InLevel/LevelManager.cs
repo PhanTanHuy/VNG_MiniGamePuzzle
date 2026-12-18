@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
@@ -53,6 +52,7 @@ public class LevelManager : MonoBehaviour
     {
         public BoardCell cell;
         public int planetID;
+        public int stepIndex;
     }
 
     private BoardCell[] leftGrid;
@@ -190,7 +190,8 @@ public class LevelManager : MonoBehaviour
             placements.Add(new PlanetPlacement
             {
                 cell = selectedCell,
-                planetID = solutionIDs[i]
+                planetID = solutionIDs[i],
+                stepIndex = i + 1
             });
 
             selectedCell.planned = false;
@@ -270,17 +271,17 @@ public class LevelManager : MonoBehaviour
 
             planet.Initialize(placement.planetID, placement.cell.secretPlanet != null);
 
+            planet.SetStep(placement.stepIndex);
+
             placement.cell.planet = planet;
             placement.cell.planned = false;
 
             planetCells.Add(planet, placement.cell);
 
-            // SecretPlanet vẫn quản lý việc ẩn hành tinh phía sau.
             if (placement.cell.secretPlanet != null)
                 placement.cell.secretPlanet.SetHiddenPlanet(obj);
         }
     }
-
     // =====================================================
     // BUILD SOLUTION PLANET IDS
     // =====================================================
@@ -762,6 +763,14 @@ public class LevelManager : MonoBehaviour
         isLoadingLevel = false;
 
         Debug.Log("Loaded Level: " + GameManager.Instance.CurrentLevelIndex);
+    }
+    public void ShowPlanetPlan()
+    {
+        foreach (KeyValuePair<Planet, BoardCell> entry in planetCells)
+        {
+            Planet planet = entry.Key;
+            planet.ShowStep();
+        }
     }
     public void LoadMainMenu()
     {
