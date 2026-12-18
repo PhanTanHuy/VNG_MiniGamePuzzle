@@ -17,7 +17,6 @@ public class Planet : MonoBehaviour
 
     [Header("Block Visual")]
     [SerializeField] private GameObject block;
-    [SerializeField] private GameObject cheatPlanetStep;
     public int PlanetID { get; private set; }
     public bool IsBlocked { get; private set; }
     public bool IsSecretPlanet { get; set; }
@@ -29,7 +28,6 @@ public class Planet : MonoBehaviour
     {
         rectTransform = GetComponent<RectTransform>();
         imageSpritePlanet = transform.GetChild(0).GetComponentInChildren<Image>();
-        cheatPlanetStep.SetActive(false);
 
     }
 
@@ -39,14 +37,6 @@ public class Planet : MonoBehaviour
         {
             imageSpritePlanet.rectTransform.Rotate(0f, 0f, rotationSpeed * Time.deltaTime);
         }
-    }
-    public void SetStep(int step)
-    {
-        cheatPlanetStep.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = step.ToString();
-    }
-    public void ShowStep()
-    {
-        cheatPlanetStep.SetActive(true);
     }
     public void Initialize(int id, bool isSecretPlanet)
     {

@@ -383,6 +383,7 @@ MonoBehaviour:
   imageSpritePlanet: {fileID: 0}
   rotationSpeed: 50
   block: {fileID: 5174542415506591564}
+  cheatPlanetStep: {fileID: 3793244649578377595}
   rectTransform: {fileID: 0}
 --- !u!1001 &2856736737417694060
 PrefabInstance:
@@ -588,6 +589,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00d4453f0856c90408bc40e451fd994e, type: 3}
+--- !u!1 &3793244649578377595 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6212874394523701568, guid: 00d4453f0856c90408bc40e451fd994e, type: 3}
+  m_PrefabInstance: {fileID: 7105800265465438267}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &4626187906784953764 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2499316191165785503, guid: 00d4453f0856c90408bc40e451fd994e, type: 3}

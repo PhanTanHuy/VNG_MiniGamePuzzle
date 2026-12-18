@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
@@ -11,10 +13,10 @@ public class LevelManager : MonoBehaviour
 
     [Header("Planet Prefabs")]
     [SerializeField] private GameObject[] planetPrefabs;
+    [SerializeField] private GameObject stepPrefab;
 
     [Header("Generation Settings")]
     [SerializeField] private int columns = 4;
-
 
     [Header("Level UI")]
     [SerializeField] private GameObject gameOverPanel;
@@ -23,9 +25,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject levelDesignP;
     [SerializeField] private GameObject buttons;
 
-
     private Coroutine resultPanelCoroutine;
-
     private bool isLoadingLevel;
 
     private class BoardCell
@@ -61,6 +61,8 @@ public class LevelManager : MonoBehaviour
     private int rightRows;
 
     private readonly Dictionary<Planet, BoardCell> planetCells = new Dictionary<Planet, BoardCell>();
+    private readonly Dictionary<Planet, GameObject> planetSteps = new Dictionary<Planet, GameObject>();
+    private readonly List<GameObject> stepObjects = new List<GameObject>();
 
     // =====================================================
     // INITIALIZATION
@@ -89,6 +91,7 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("LevelManager: Không tìm thấy GameManager!");
             yield break;
         }
+
         LevelDesign levelPrefab = GameManager.Instance.GetCurrentLevel();
 
         if (levelPrefab == null) yield break;
@@ -117,6 +120,8 @@ public class LevelManager : MonoBehaviour
 
     private IEnumerator GenerateRandomLevel(Transform leftPlanets, Transform rightPlanets)
     {
+        ClearPlanetSteps();
+
         if (planetPrefabs == null || planetPrefabs.Length == 0)
         {
             Debug.LogError("Missing Planet Prefabs!");
@@ -133,7 +138,7 @@ public class LevelManager : MonoBehaviour
         SFXManager.Instance.Play(SFXType.GenerationMap);
         buttons.SetActive(false);
         buttons.transform.localScale = Vector3.zero;
-        // Lưu scale gốc và đưa các ô ngoài cùng về scale 0.
+
         if (LevelVisualEffect.Instance != null)
         {
             LevelVisualEffect.Instance.BeginSpawnPreparation();
@@ -271,7 +276,7 @@ public class LevelManager : MonoBehaviour
 
             planet.Initialize(placement.planetID, placement.cell.secretPlanet != null);
 
-            planet.SetStep(placement.stepIndex);
+            CreatePlanetStep(planet, placement.stepIndex);
 
             placement.cell.planet = planet;
             placement.cell.planned = false;
@@ -282,6 +287,64 @@ public class LevelManager : MonoBehaviour
                 placement.cell.secretPlanet.SetHiddenPlanet(obj);
         }
     }
+
+    // =====================================================
+    // PLANET STEPS
+    // =====================================================
+
+    private void CreatePlanetStep(Planet planet, int stepIndex)
+    {
+        if (stepPrefab == null)
+        {
+            Debug.LogError("LevelManager: Step Prefab is not assigned!");
+            return;
+        }
+
+        GameObject step = Instantiate(stepPrefab, transform);
+
+        TMP_Text stepText = step.GetComponentInChildren<TMP_Text>(true);
+
+        if (stepText != null)
+            stepText.text = stepIndex.ToString();
+        else
+            Debug.LogWarning("Step Prefab is missing a TextMeshPro component!");
+
+        step.SetActive(false);
+
+        planetSteps.Add(planet, step);
+        stepObjects.Add(step);
+    }
+
+    private void ClearPlanetSteps()
+    {
+        foreach (GameObject step in stepObjects)
+        {
+            if (step != null)
+                Destroy(step);
+        }
+
+        stepObjects.Clear();
+        planetSteps.Clear();
+    }
+
+    public void ShowPlanetStep()
+    {
+        foreach (KeyValuePair<Planet, GameObject> entry in planetSteps)
+        {
+            Planet planet = entry.Key;
+            GameObject step = entry.Value;
+
+            if (planet == null || step == null)
+                continue;
+
+            step.transform.SetParent(planet.transform, false);
+            step.transform.localPosition = Vector3.zero;
+            step.transform.localRotation = Quaternion.identity;
+            step.transform.localScale = Vector3.one;
+            step.SetActive(true);
+        }
+    }
+
     // =====================================================
     // BUILD SOLUTION PLANET IDS
     // =====================================================
@@ -592,7 +655,9 @@ public class LevelManager : MonoBehaviour
             StopCoroutine(resultPanelCoroutine);
             resultPanelCoroutine = null;
         }
+
         ResetAllSecretPlanets();
+        ClearPlanetSteps();
         ClearBoardContents();
 
         planetCells.Clear();
@@ -637,6 +702,7 @@ public class LevelManager : MonoBehaviour
     // =====================================================
     // LEVEL PROGRESSION
     // =====================================================
+
     private void ShowResultPanel(GameObject panel, float t)
     {
         if (panel == null) return;
@@ -692,6 +758,7 @@ public class LevelManager : MonoBehaviour
         if (target != null)
             target.localScale = originalScale;
     }
+
     public void ShowLevelComplete()
     {
         if (GameManager.Instance == null) return;
@@ -702,13 +769,16 @@ public class LevelManager : MonoBehaviour
             SFXManager.Instance.Play(SFXType.PanelWin, 2.5f);
         }
         else
+        {
             ShowResultPanel(allLevelsCompletePanel, 2.5f);
+        }
     }
 
     public void LoadNextLevel()
     {
         if (isLoadingLevel) return;
         if (GameManager.Instance == null) return;
+
         if (!GameManager.Instance.HasNextLevel)
         {
             if (allLevelsCompletePanel != null)
@@ -741,6 +811,7 @@ public class LevelManager : MonoBehaviour
             currentLevelDesign = null;
         }
 
+        ClearPlanetSteps();
         planetCells.Clear();
 
         leftGrid = null;
@@ -764,14 +835,7 @@ public class LevelManager : MonoBehaviour
 
         Debug.Log("Loaded Level: " + GameManager.Instance.CurrentLevelIndex);
     }
-    public void ShowPlanetPlan()
-    {
-        foreach (KeyValuePair<Planet, BoardCell> entry in planetCells)
-        {
-            Planet planet = entry.Key;
-            planet.ShowStep();
-        }
-    }
+
     public void LoadMainMenu()
     {
         if (GameManager.Instance == null) return;
