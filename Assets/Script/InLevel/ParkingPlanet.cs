@@ -48,6 +48,7 @@ public class ParkingPlanet : MonoBehaviour
     private RectTransform rectTransform;
     private RectTransform[] parkingSlots;
     private bool[] parkingOccupied;
+    private int availableSlotCount;
 
     private float angularVelocity;
     private Coroutine rotationCoroutine;
@@ -56,20 +57,7 @@ public class ParkingPlanet : MonoBehaviour
 
     public int SlotCount => parkingSlots != null ? parkingSlots.Length : 0;
 
-    public bool IsFull
-    {
-        get
-        {
-            if (parkingOccupied == null || parkingOccupied.Length == 0) return false;
-
-            foreach (bool occupied in parkingOccupied)
-            {
-                if (!occupied) return false;
-            }
-
-            return true;
-        }
-    }
+    public bool IsFull => availableSlotCount == 0;
 
     private void Awake()
     {
@@ -83,15 +71,7 @@ public class ParkingPlanet : MonoBehaviour
     }
     private void UpdateParkingWarning()
     {
-        int availableCount = 0;
-
-        foreach (bool occupied in parkingOccupied)
-        {
-            if (!occupied)
-                availableCount++;
-        }
-
-        if (availableCount <= 2 && availableCount > 0)
+        if (availableSlotCount <= 2 && availableSlotCount > 0)
         {
             List<Image> images = new List<Image>();
 
@@ -280,6 +260,7 @@ public class ParkingPlanet : MonoBehaviour
 
         parkingSlots = new RectTransform[childCount];
         parkingOccupied = new bool[childCount];
+        availableSlotCount = childCount;
 
         for (int i = 0; i < childCount; i++)
             parkingSlots[i] = rectTransform.GetChild(i) as RectTransform;
@@ -296,6 +277,7 @@ public class ParkingPlanet : MonoBehaviour
             if (parkingOccupied[i]) continue;
 
             parkingOccupied[i] = true;
+            availableSlotCount--;
             target = parkingSlots[i];
 
             UpdateParkingWarning();
@@ -309,8 +291,6 @@ public class ParkingPlanet : MonoBehaviour
 
     public bool OnPlanetParked(Planet planet)
     {
-        if (planet == null) return IsFull;
-
         parkedPlanets.Add(planet);
 
         LevelVisualEffect.Instance.PlayParticle(LevelVisualEffect.EffectType.Parked, planet.rectTransform.position);
@@ -332,13 +312,12 @@ public class ParkingPlanet : MonoBehaviour
             StopParkingWarning();
 
             foreach (Planet p in matched)
+            {
                 ReleaseSlot(p);
-
-            foreach (Planet p in matched)
                 parkedPlanets.Remove(p);
+            }
 
             StartCoroutine(MergePlanetsAnimation(matched));
-
             Debug.Log("Matched 3 planets!");
         }
 
@@ -357,7 +336,12 @@ public class ParkingPlanet : MonoBehaviour
         {
             if (planet.transform.parent != parkingSlots[i]) continue;
 
-            parkingOccupied[i] = false;
+            if (parkingOccupied[i])
+            {
+                parkingOccupied[i] = false;
+                availableSlotCount++;
+            }
+
             UpdateParkingWarning();
 
             return;
@@ -571,6 +555,8 @@ public class ParkingPlanet : MonoBehaviour
 
         for (int i = 0; i < parkingOccupied.Length; i++)
             parkingOccupied[i] = false;
+
+        availableSlotCount = parkingOccupied.Length;
 
         UpdateParkingWarning();
     }
