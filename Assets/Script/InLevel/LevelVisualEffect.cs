@@ -91,37 +91,7 @@ public class LevelVisualEffect : MonoBehaviour
     // SCALE ANIMATION
     // =====================================================
 
-    public IEnumerator PlayRockSpawnAnimation(Transform target)
-    {
-        if (target == null) yield break;
-
-        yield return PlayScaleAnimation(target, rockAnimationDuration);
-    }
-
-    public IEnumerator PlayPlanetSpawnAnimation(Transform target)
-    {
-        if (target == null) yield break;
-
-        yield return PlayScaleAnimation(target, planetAnimationDuration);
-    }
-
-    private IEnumerator PlayScaleAnimation(Transform target, float duration)
-    {
-        if (target == null) yield break;
-
-        Vector3 originalScale = target.localScale;
-        float bounceDuration = duration * 0.2f;
-        float growDuration = duration * 0.4f;
-        float shrinkDuration = duration * 0.4f;
-
-        target.localScale = Vector3.zero;
-
-        yield return ScaleTo(target, Vector3.zero, originalScale, growDuration);
-        yield return ScaleTo(target, originalScale, originalScale * bounceScale, bounceDuration / 2f);
-        yield return ScaleTo(target, originalScale * bounceScale, originalScale, bounceDuration / 2f + shrinkDuration);
-    }
-
-    private IEnumerator ScaleTo(Transform target, Vector3 startScale, Vector3 endScale, float duration)
+    public IEnumerator ScaleTo(Transform target, Vector3 startScale, Vector3 endScale, float duration)
     {
         if (target == null) yield break;
 

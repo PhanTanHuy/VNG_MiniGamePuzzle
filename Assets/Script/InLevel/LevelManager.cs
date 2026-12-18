@@ -22,6 +22,8 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject levelCompletePanel;
     [SerializeField] private GameObject allLevelsCompletePanel;
     [SerializeField] private GameObject levelDesignP;
+    [SerializeField] private GameObject buttons;
+
 
     private Coroutine resultPanelCoroutine;
 
@@ -87,7 +89,6 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("LevelManager: Không tìm thấy GameManager!");
             yield break;
         }
-        if (currentLevelDesign != null) currentLevelDesign.ParkingPlanet.PlayInitialAnimation();
         LevelDesign levelPrefab = GameManager.Instance.GetCurrentLevel();
 
         if (levelPrefab == null) yield break;
@@ -127,8 +128,11 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("Parking must have at least 3 slots!");
             yield break;
         }
-        SFXManager.Instance.Play(SFXType.GenerationMap);
 
+        currentLevelDesign.ParkingPlanet.PlayInitialAnimation();
+        SFXManager.Instance.Play(SFXType.GenerationMap);
+        buttons.SetActive(false);
+        buttons.transform.localScale = Vector3.zero;
         // Lưu scale gốc và đưa các ô ngoài cùng về scale 0.
         if (LevelVisualEffect.Instance != null)
         {
@@ -214,7 +218,8 @@ public class LevelManager : MonoBehaviour
             yield return StartCoroutine(LevelVisualEffect.Instance.PlayDominoSpawnAnimations(animationTargets));
         }
 
-
+        buttons.SetActive(true);
+        StartCoroutine(LevelVisualEffect.Instance.ScaleTo(buttons.transform, Vector3.zero, Vector3.one, 0.25f));
         Debug.Log("Level generated successfully! Total planets: " + placements.Count);
     }
 
