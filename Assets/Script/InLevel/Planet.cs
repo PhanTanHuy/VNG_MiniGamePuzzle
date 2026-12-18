@@ -22,12 +22,14 @@ public class Planet : MonoBehaviour
 
     [HideInInspector] public RectTransform rectTransform;
     private bool isMoving;
+    private TrailRenderer trail;
 
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         imageSpritePlanet = transform.GetChild(0).GetComponentInChildren<Image>();
-
+        trail = GetComponentInChildren<TrailRenderer>();
+        trail.enabled = false;
     }
 
     private void Update()
@@ -78,6 +80,7 @@ public class Planet : MonoBehaviour
         if (!LevelManager.Instance.TryGetParkingTarget(this, out RectTransform target)) return;
 
         SFXManager.Instance.Play(SFXType.PlanetClick);
+        trail.enabled = true;
         StartCoroutine(MoveToParking(target));
     }
 
